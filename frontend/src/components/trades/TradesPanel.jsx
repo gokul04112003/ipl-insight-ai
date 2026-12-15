@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { ArrowRightLeft, CheckCircle2, RefreshCw, ShieldCheck } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowRightLeft, CheckCircle2, RefreshCw, ShieldCheck, UserPlus } from 'lucide-react';
 import Badge from '../common/Badge';
 import TeamCrest from '../common/TeamCrest';
 import ErrorBanner from '../common/ErrorBanner';
@@ -11,21 +11,39 @@ import { formatTimestamp } from '../../utils/formatters';
 
 export default function TradesPanel({ teamFilter = 'ALL', onTradeApplied }) {
   const [statusFilter, setStatusFilter] = useState('ALL');
+  const [txTypeFilter, setTxTypeFilter] = useState('ALL');
   const [selectedTeam, setSelectedTeam] = useState(teamFilter);
   const [syncing, setSyncing] = useState(false);
 
   const [playerSearch, setPlayerSearch] = useState('');
   const [selectedPlayerId, setSelectedPlayerId] = useState('');
-  const [newTeam, setNewTeam] = useState('CSK');
+  const [newTeam, setNewTeam] = useState(teamFilter && teamFilter !== 'ALL' ? teamFilter : 'CSK');
   const [txType, setTxType] = useState('Trade');
   const [sourceNote, setSourceNote] = useState('Official IPL Trade Window');
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState(null);
   const [errMsg, setErrMsg] = useState(null);
 
+  const [showAddMissing, setShowAddMissing] = useState(false);
+  const [missingName, setMissingName] = useState('');
+  const [missingRole, setMissingRole] = useState('All-Rounder');
+  const [missingNationality, setMissingNationality] = useState('India');
+  const [missingPrevTeam, setMissingPrevTeam] = useState('');
+  const [missingTargetTeam, setMissingTargetTeam] = useState(teamFilter && teamFilter !== 'ALL' ? teamFilter : 'CSK');
+  const [missingTxType, setMissingTxType] = useState('Trade');
+  const [addingMissing, setAddingMissing] = useState(false);
+
+  useEffect(() => {
+    setSelectedTeam(teamFilter);
+    if (teamFilter && teamFilter !== 'ALL') {
+      setNewTeam(teamFilter);
+      setMissingTargetTeam(teamFilter);
+    }
+  }, [teamFilter]);
+
   const { data: tradesData, loading, error, refetch } = useAsyncData(
-    () => tradeService.listTrades({ team: selectedTeam, status: statusFilter, limit: 40 }),
-    [selectedTeam, statusFilter]
+    () => tradeService.listTrades({ team: selectedTeam, status: statusFilter, tx_type: txTypeFilter, limit: 120 }),
+    [selectedTeam, statusFilter, txTypeFilter]
   );
 
   const { data: playersData } = useAsyncData(
@@ -38,14 +56,52 @@ export default function TradesPanel({ teamFilter = 'ALL', onTradeApplied }) {
     setErrMsg(null);
     setFeedback(null);
     try {
-      const res = await tradeService.syncTrades();
-      setFeedback(`Verified transfer sync completed (${res.detected_transfers} new transfers recorded).`);
+      const res = await tradeService.syncCurrentIpl();
+      setFeedback(
+        `Current IPL sync complete (${res.players_added} new players, ${res.trades_added} trades, ${res.releases_added} releases).`
+      );
       await refetch();
       if (onTradeApplied) onTradeApplied();
     } catch (err) {
       setErrMsg(err.message || 'Transfer sync failed');
     } finally {
       setSyncing(false);
+    }
+  };
+
+  const handleAddMissingPlayer = async (e) => {
+    e.preventDefault();
+    const clean = (missingName || playerSearch).trim();
+    if (clean.length < 2) {
+      setErrMsg('Please enter the missing player name (at least 2 characters).');
+      return;
+    }
+    setAddingMissing(true);
+    setErrMsg(null);
+    setFeedback(null);
+    try {
+      const res = await tradeService.registerMissingPlayer({
+        name: clean,
+        role: missingRole,
+        nationality: missingNationality,
+        team_code: missingTargetTeam,
+        previous_team: missingPrevTeam || null,
+        transaction_type: missingTxType,
+        source: sourceNote || 'Team Intelligence Registry',
+      });
+      setFeedback(
+        `${res.created ? 'Added new player' : 'Updated player'} ${res.player.full_name} in Team Intelligence (${res.player.current_team || 'FREE_AGENT'}).`
+      );
+      setMissingName('');
+      setPlayerSearch(res.player.full_name);
+      setSelectedPlayerId(res.player.player_id);
+      setShowAddMissing(false);
+      await refetch();
+      if (onTradeApplied) onTradeApplied();
+    } catch (err) {
+      setErrMsg(err.message || 'Could not register missing player');
+    } finally {
+      setAddingMissing(false);
     }
   };
 
@@ -220,20 +276,142 @@ export default function TradesPanel({ teamFilter = 'ALL', onTradeApplied }) {
             </div>
 
             <div className="sm:col-span-2 lg:col-span-12">
-              <label htmlFor="trade-source-input" className="block text-[11px] font-medium text-[var(--text-secondary)]">
-                Verification Source Attribution
-              </label>
-              <input
-                id="trade-source-input"
-                type="text"
-                value={sourceNote}
-                onChange={(e) => setSourceNote(e.target.value)}
-                required
-                className="stadium-input mt-1 w-full rounded-lg px-3 py-1.5 text-xs"
-              />
+              <div className="flex flex-wrap items-end justify-between gap-3">
+                <div className="min-w-[240px] flex-1">
+                  <label htmlFor="trade-source-input" className="block text-[11px] font-medium text-[var(--text-secondary)]">
+                    Verification Source Attribution
+                  </label>
+                  <input
+                    id="trade-source-input"
+                    type="text"
+                    value={sourceNote}
+                    onChange={(e) => setSourceNote(e.target.value)}
+                    required
+                    className="stadium-input mt-1 w-full rounded-lg px-3 py-1.5 text-xs"
+                  />
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (!missingName && playerSearch.trim()) setMissingName(playerSearch.trim());
+                    setShowAddMissing((prev) => !prev);
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-cyan)] bg-[var(--surface-solid)] px-3 py-1.5 text-xs font-semibold text-[var(--brand-cyan-text)] hover:bg-[var(--surface-inset)]"
+                >
+                  <UserPlus className="h-3.5 w-3.5" aria-hidden="true" />
+                  {showAddMissing ? 'Hide Missing Player Form' : '+ Player Not Available? Add to Team Intelligence'}
+                </button>
+              </div>
             </div>
           </div>
         </form>
+
+        {(showAddMissing || (playerSearch.trim().length >= 2 && candidatePlayers.length === 0)) && (
+          <form
+            onSubmit={handleAddMissingPlayer}
+            className="stadium-inset mt-3 rounded-xl border border-[var(--border-cyan)]/45 p-4"
+          >
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--brand-cyan-text)]">
+                <UserPlus className="h-4 w-4" aria-hidden="true" />
+                Add Unavailable Player Directly to Team Intelligence
+              </span>
+              {candidatePlayers.length === 0 && playerSearch.trim().length >= 2 && (
+                <span className="text-[11px] text-[var(--text-muted)]">
+                  No player matched &ldquo;{playerSearch.trim()}&rdquo; — register below
+                </span>
+              )}
+            </div>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12">
+              <div className="lg:col-span-3">
+                <label htmlFor="missing-player-name" className="block text-[11px] font-medium text-[var(--text-secondary)]">
+                  Player Name
+                </label>
+                <input
+                  id="missing-player-name"
+                  type="text"
+                  value={missingName || playerSearch}
+                  onChange={(e) => setMissingName(e.target.value)}
+                  placeholder="e.g. Jack Edwards"
+                  required
+                  className="stadium-input mt-1 w-full rounded-lg px-3 py-2 text-xs"
+                />
+              </div>
+              <div className="lg:col-span-2">
+                <label htmlFor="missing-player-role" className="block text-[11px] font-medium text-[var(--text-secondary)]">
+                  Role
+                </label>
+                <select
+                  id="missing-player-role"
+                  value={missingRole}
+                  onChange={(e) => setMissingRole(e.target.value)}
+                  className="stadium-input mt-1 w-full rounded-lg px-3 py-2 text-xs"
+                >
+                  <option value="Batter">Batter</option>
+                  <option value="Bowler">Bowler</option>
+                  <option value="All-Rounder">All-Rounder</option>
+                </select>
+              </div>
+              <div className="lg:col-span-2">
+                <label htmlFor="missing-player-nat" className="block text-[11px] font-medium text-[var(--text-secondary)]">
+                  Nationality
+                </label>
+                <input
+                  id="missing-player-nat"
+                  type="text"
+                  value={missingNationality}
+                  onChange={(e) => setMissingNationality(e.target.value)}
+                  placeholder="India / Australia"
+                  className="stadium-input mt-1 w-full rounded-lg px-3 py-2 text-xs"
+                />
+              </div>
+              <div className="lg:col-span-1">
+                <label htmlFor="missing-player-prev" className="block text-[11px] font-medium text-[var(--text-secondary)]">
+                  From
+                </label>
+                <select
+                  id="missing-player-prev"
+                  value={missingPrevTeam}
+                  onChange={(e) => setMissingPrevTeam(e.target.value)}
+                  className="stadium-input mt-1 w-full rounded-lg px-2 py-2 text-xs"
+                >
+                  <option value="">—</option>
+                  {Object.keys(FRANCHISE_META).map((code) => (
+                    <option key={code} value={code}>{code}</option>
+                  ))}
+                </select>
+              </div>
+              <div className="lg:col-span-2">
+                <label htmlFor="missing-player-dest" className="block text-[11px] font-medium text-[var(--text-secondary)]">
+                  Target / Status
+                </label>
+                <select
+                  id="missing-player-dest"
+                  value={missingTargetTeam}
+                  onChange={(e) => {
+                    setMissingTargetTeam(e.target.value);
+                    if (e.target.value === 'FREE_AGENT') setMissingTxType('Release');
+                  }}
+                  className="stadium-input mt-1 w-full rounded-lg px-3 py-2 text-xs"
+                >
+                  {Object.keys(FRANCHISE_META).map((code) => (
+                    <option key={code} value={code}>{code}</option>
+                  ))}
+                  <option value="FREE_AGENT">FREE_AGENT (Release)</option>
+                </select>
+              </div>
+              <div className="lg:col-span-2 flex items-end">
+                <button
+                  type="submit"
+                  disabled={addingMissing}
+                  className="stadium-btn-primary w-full rounded-lg px-3 py-2 text-xs font-semibold disabled:opacity-50"
+                >
+                  {addingMissing ? 'Adding...' : 'Add Player'}
+                </button>
+              </div>
+            </div>
+          </form>
+        )}
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
           <h3 className="font-display text-sm font-bold text-[var(--text-primary)]">
@@ -250,6 +428,16 @@ export default function TradesPanel({ teamFilter = 'ALL', onTradeApplied }) {
               {Object.keys(FRANCHISE_META).map((c) => (
                 <option key={c} value={c}>{c}</option>
               ))}
+            </select>
+            <select
+              aria-label="Filter trades by type"
+              value={txTypeFilter}
+              onChange={(e) => setTxTypeFilter(e.target.value)}
+              className="stadium-input rounded-lg px-2.5 py-1.5 text-xs"
+            >
+              <option value="ALL">All Types</option>
+              <option value="Trade">Trades Only</option>
+              <option value="Release">Releases Only</option>
             </select>
             <select
               aria-label="Filter trades by status"

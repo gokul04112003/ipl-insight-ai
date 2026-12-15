@@ -77,7 +77,29 @@ class TeamService:
         roster.sort(key=lambda x: x["impact_score"], reverse=True)
 
         from app.services.trade_service import TradeService
-        recent_trades = TradeService(self.repo.db).list_transactions(team=code, limit=15)
+        recent_trades = TradeService(self.repo.db).list_transactions(team=code, limit=100)
+
+        traded_in: List[Dict[str, Any]] = []
+        traded_out: List[Dict[str, Any]] = []
+        released: List[Dict[str, Any]] = []
+        seen_in = set()
+        seen_out = set()
+        seen_rel = set()
+        for tx in recent_trades:
+            if tx.get("transaction_status") != "confirmed":
+                continue
+            pid = tx.get("player_id")
+            tx_type = tx.get("transaction_type")
+            if tx_type == "Trade":
+                if tx.get("new_team") == code and pid not in seen_in:
+                    seen_in.add(pid)
+                    traded_in.append(tx)
+                elif tx.get("previous_team") == code and pid not in seen_out:
+                    seen_out.add(pid)
+                    traded_out.append(tx)
+            elif tx_type == "Release" and tx.get("previous_team") == code and pid not in seen_rel:
+                seen_rel.add(pid)
+                released.append(tx)
 
         gap_summary = (
             f"Verified IPL {latest_season} snapshot indexes {len(roster)} active players "
@@ -90,4 +112,9 @@ class TeamService:
             "gap_summary": gap_summary,
             "roster": roster,
             "recent_trades": recent_trades,
+            "trades_summary": {
+                "traded_in": traded_in,
+                "traded_out": traded_out,
+                "released": released,
+            },
         }

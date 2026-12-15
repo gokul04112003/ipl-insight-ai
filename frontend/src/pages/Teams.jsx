@@ -181,6 +181,91 @@ export default function Teams() {
             </div>
           </section>
 
+          {/* Traded & Released Players Summary */}
+          <section className="stadium-panel p-5 sm:p-6" aria-label="IPL 2027 Trades and Releases">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
+                  Traded &amp; Released Players ({teamDetail.code})
+                </h3>
+                <p className="text-xs text-[var(--text-muted)]">
+                  Verified pre-auction franchise trades and released players ahead of IPL 2027
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <Badge tone="success">
+                  Traded In: {teamDetail.trades_summary?.traded_in?.length || 0}
+                </Badge>
+                <Badge tone="cyan">
+                  Traded Out: {teamDetail.trades_summary?.traded_out?.length || 0}
+                </Badge>
+                <Badge tone="gold">
+                  Released: {teamDetail.trades_summary?.released?.length || 0}
+                </Badge>
+              </div>
+            </div>
+
+            <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
+              {[
+                {
+                  key: 'traded_in',
+                  title: 'Traded In',
+                  empty: 'No incoming trades recorded.',
+                  badge: (tx) => `From ${tx.previous_team}`,
+                  tone: 'success',
+                },
+                {
+                  key: 'traded_out',
+                  title: 'Traded Out',
+                  empty: 'No outgoing trades recorded.',
+                  badge: (tx) => `To ${tx.new_team}`,
+                  tone: 'cyan',
+                },
+                {
+                  key: 'released',
+                  title: 'Released Players',
+                  empty: 'No released players recorded.',
+                  badge: () => 'FREE AGENT',
+                  tone: 'gold',
+                },
+              ].map((col) => {
+                const items = teamDetail.trades_summary?.[col.key] || [];
+                return (
+                  <div key={col.key} className="stadium-inset rounded-xl p-4">
+                    <div className="mb-2.5 flex items-center justify-between">
+                      <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+                        {col.title}
+                      </span>
+                      <span className="font-mono text-xs font-bold text-[var(--text-primary)]">
+                        {items.length}
+                      </span>
+                    </div>
+                    {items.length === 0 ? (
+                      <p className="text-xs text-[var(--text-muted)]">{col.empty}</p>
+                    ) : (
+                      <ul className="max-h-56 space-y-2 overflow-y-auto pr-1">
+                        {items.map((tx) => (
+                          <li
+                            key={`${col.key}-${tx.id}`}
+                            className="flex items-center justify-between gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-solid)] px-3 py-2 text-xs"
+                          >
+                            <Link
+                              to={`/players/${encodeURIComponent(tx.player_id)}`}
+                              className="truncate font-semibold text-[var(--text-primary)] hover:text-[var(--brand-cyan-text)] no-underline"
+                            >
+                              {tx.player_name}
+                            </Link>
+                            <Badge tone={col.tone}>{col.badge(tx)}</Badge>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+
           <TradesPanel teamFilter={selectedCode} onTradeApplied={refetch} />
         </div>
       ) : null}

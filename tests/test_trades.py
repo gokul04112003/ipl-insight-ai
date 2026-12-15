@@ -71,3 +71,47 @@ def test_khaleel_ahmed_lookup_and_atomic_trade_lifecycle():
         assert revert_resp.status_code == 200
         restored = client.get("/api/v1/players/kk-ahmed").json()
         assert restored["current_team"] == orig_team
+
+
+def test_register_missing_player_and_team_intelligence_summary():
+    with TestClient(app) as client:
+        # Register a brand-new player directly into Team Intelligence as a Trade into CSK
+        reg_resp = client.post(
+            "/api/v1/trades/players",
+            json={
+                "name": "Test Overseas Recruit",
+                "role": "All-Rounder",
+                "nationality": "Australia",
+                "team_code": "CSK",
+                "previous_team": "SRH",
+                "transaction_type": "Trade",
+                "base_price_cr": 1.5,
+                "source": "Automated Test Registry",
+            },
+        )
+        assert reg_resp.status_code == 200
+        reg_data = reg_resp.json()
+        assert reg_data["created"] is True
+        pid = reg_data["player"]["player_id"]
+        tx_id = reg_data["transaction"]["id"]
+
+        # Verify player is searchable, in CSK roster, and appears in trades_summary
+        search_resp = client.get("/api/v1/players?search=Test%20Overseas%20Recruit")
+        assert search_resp.status_code == 200
+        assert any(p["player_id"] == pid for p in search_resp.json()["players"])
+
+        csk_detail = client.get("/api/v1/teams/CSK").json()
+        assert any(p["player_id"] == pid for p in csk_detail["roster"])
+        assert any(tx["player_id"] == pid for tx in csk_detail["trades_summary"]["traded_in"])
+
+        # Filter trades by tx_type=Trade cleanly
+        trade_list = client.get("/api/v1/trades?team=CSK&tx_type=Trade").json()
+        assert any(tx["player_id"] == pid for tx in trade_list["transactions"])
+
+        # Cleanup created test rows from local test DB
+        from app.database.connection import session_scope
+        from app.models.db_models import PlayerModel, PlayerTransactionModel
+
+        with session_scope() as db:
+            db.query(PlayerTransactionModel).filter(PlayerTransactionModel.id == tx_id).delete()
+            db.query(PlayerModel).filter(PlayerModel.player_id == pid).delete()

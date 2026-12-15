@@ -6,10 +6,15 @@ from fastapi import HTTPException, status
 from sqlalchemy import desc
 from sqlalchemy.orm import Session
 
+from app.core.security import make_stable_id
 from app.data_ingestion.fetch_ipl_data import ACTIVE_FRANCHISES
 from app.models.db_models import (
+    AiPlayerRankingModel,
     PlayerModel,
+    PlayerRoleModel,
     PlayerSeasonModel,
+    PlayerStatusModel,
+    PlayerStatisticsModel,
     PlayerTransactionModel,
     SquadSnapshotModel,
 )
@@ -316,11 +321,214 @@ class TradeService:
         self.db.commit()
         return {"detected_transfers": added, "timestamp": now_iso}
 
+    def register_player(
+        self,
+        name: str,
+        role: str = "All-Rounder",
+        nationality: str = "India",
+        team_code: str = "FREE_AGENT",
+        previous_team: Optional[str] = None,
+        transaction_type: str = "Retained",
+        base_price_cr: float = 0.5,
+        source: str = "Team Intelligence Registry",
+        notes: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """
+        Adds a player who is missing from the database into `players`, role/status/stats
+        tables, and atomically applies their franchise assignment, trade, or release.
+        """
+        clean_name = " ".join(str(name or "").split()).strip()
+        if len(clean_name) < 2:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Player name must be at least 2 characters.",
+            )
+
+        valid_roles = {"Batter", "Bowler", "All-Rounder"}
+        clean_role = role.strip() if role and role.strip() in valid_roles else "All-Rounder"
+        clean_nat = (nationality or "India").strip() or "India"
+        is_overseas = 0 if clean_nat.lower() in {"india", "indian"} else 1
+        dest = (team_code or "FREE_AGENT").upper().strip()
+        if dest not in VALID_DESTINATIONS:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail=f"Invalid destination team '{team_code}'.",
+            )
+        prev = (previous_team or "").upper().strip() or None
+        tx_kind = (transaction_type or "Retained").strip()
+
+        with _TRADE_LOCK:
+            now_iso = datetime.now(timezone.utc).isoformat()
+            tx_date = datetime.now(timezone.utc).date().isoformat()
+            pid = make_stable_id(clean_name)
+
+            existing = self.db.query(PlayerModel).filter(PlayerModel.player_id == pid).first()
+            if not existing:
+                norm = clean_name.lower()
+                for cand in self.db.query(PlayerModel).all():
+                    c_name = (cand.name or "").strip().lower()
+                    c_full = (cand.full_name or "").strip().lower()
+                    if norm in {c_name, c_full}:
+                        existing = cand
+                        pid = cand.player_id
+                        break
+
+            created = existing is None
+            if created:
+                teams_list = [t for t in [prev, dest] if t and t in ACTIVE_FRANCHISES]
+                existing = PlayerModel(
+                    player_id=pid,
+                    name=clean_name,
+                    full_name=clean_name,
+                    normalized_name=clean_name.lower(),
+                    nationality=clean_nat,
+                    is_overseas=is_overseas,
+                    age=None,
+                    base_price_cr=float(base_price_cr or 0.5),
+                    auction_available=1 if dest == "FREE_AGENT" else 0,
+                    role=clean_role,
+                    current_team="" if dest == "FREE_AGENT" else dest,
+                    teams_played=", ".join(dict.fromkeys(teams_list)),
+                    seasons_active="2027",
+                    matches=0,
+                    innings_batted=0,
+                    runs=0,
+                    balls_faced=0,
+                    fours=0,
+                    sixes=0,
+                    batting_average=0.0,
+                    strike_rate=0.0,
+                    boundary_pct=0.0,
+                    innings_bowled=0,
+                    balls_bowled=0,
+                    runs_conceded=0,
+                    wickets=0,
+                    economy=0.0,
+                    bowling_average=0.0,
+                    dot_ball_pct=0.0,
+                    recent_form_score=35.0,
+                    consistency_score=35.0,
+                    impact_score=35.0,
+                    source_attribution=source,
+                    image_url=None,
+                    updated_at=now_iso,
+                )
+                self.db.add(existing)
+                self.db.flush()
+
+                self.db.add(
+                    PlayerRoleModel(
+                        player_id=pid,
+                        primary_role=clean_role,
+                        subcategory=clean_role,
+                        secondary_roles_json=f'["{clean_role}"]',
+                        role_source=source,
+                        updated_at=now_iso,
+                    )
+                )
+                self.db.add(
+                    PlayerStatusModel(
+                        player_id=pid,
+                        nationality=clean_nat,
+                        nationality_group="Overseas" if is_overseas else "Indian",
+                        is_overseas=is_overseas,
+                        capped_status="Uncapped",
+                        international_verified=1 if is_overseas else 0,
+                        is_available=1,
+                        status_source=source,
+                        updated_at=now_iso,
+                    )
+                )
+                self.db.add(
+                    PlayerStatisticsModel(
+                        player_id=pid,
+                        matches=0,
+                        runs=0,
+                        wickets=0,
+                        batting_average=0.0,
+                        strike_rate=0.0,
+                        bowling_average=0.0,
+                        economy=0.0,
+                        recent_matches=0,
+                        recent_runs=0,
+                        recent_wickets=0,
+                        recent_strike_rate=0.0,
+                        recent_economy=0.0,
+                        last3_seasons_score=35.0,
+                        recent_performance_score=35.0,
+                        consistency_score=35.0,
+                        impact_score=35.0,
+                        fitness_score=100.0,
+                        source_attribution=source,
+                        data_freshness=now_iso,
+                        updated_at=now_iso,
+                    )
+                )
+                max_rank_row = self.db.query(AiPlayerRankingModel).count()
+                self.db.add(
+                    AiPlayerRankingModel(
+                        player_id=pid,
+                        primary_role=clean_role,
+                        overall_score=35.0,
+                        role_score=35.0,
+                        ranking_position=max_rank_row + 1,
+                        role_rank=max_rank_row + 1,
+                        breakdown_json='{"player_impact": 35.0, "recent_performance": 35.0, "consistency": 35.0, "fitness_availability": 100.0}',
+                        ranking_explanation=f"Registered via {source} ({clean_role}, {clean_nat}).",
+                        data_freshness=now_iso,
+                        model_version="registry-v1",
+                        computed_at=now_iso,
+                    )
+                )
+
+            prior_team = prev or ("" if created else existing.current_team) or "UNASSIGNED"
+
+            self._apply_transfer_atomic(
+                player=existing,
+                new_team=dest,
+                transaction_type=tx_kind,
+                source=source,
+            )
+
+            tx_payload = None
+            if tx_kind in {"Trade", "Release", "Transfer", "Admin Correction"} or dest == "FREE_AGENT":
+                tx = PlayerTransactionModel(
+                    player_id=pid,
+                    player_name=existing.full_name or existing.name,
+                    previous_team=prior_team,
+                    new_team=dest,
+                    transaction_type="Release" if dest == "FREE_AGENT" and tx_kind == "Retained" else tx_kind,
+                    transaction_date=tx_date,
+                    transaction_status="confirmed",
+                    source=source,
+                    notes=notes or f"Registered in Team Intelligence ({tx_kind}).",
+                    created_at=now_iso,
+                )
+                self.db.add(tx)
+                self.db.flush()
+                tx_payload = self._serialize_tx(tx)
+
+            self.db.commit()
+            return {
+                "created": created,
+                "player": {
+                    "player_id": existing.player_id,
+                    "name": existing.name,
+                    "full_name": existing.full_name or existing.name,
+                    "role": existing.role,
+                    "nationality": existing.nationality,
+                    "is_overseas": bool(existing.is_overseas),
+                    "current_team": existing.current_team,
+                },
+                "transaction": tx_payload,
+            }
+
     def list_transactions(
         self,
         player_id: Optional[str] = None,
         team: Optional[str] = None,
         status_filter: Optional[str] = None,
+        tx_type: Optional[str] = None,
         limit: int = 50,
     ) -> List[Dict[str, Any]]:
         q = self.db.query(PlayerTransactionModel)
@@ -333,6 +541,8 @@ class TradeService:
             )
         if status_filter and status_filter != "ALL":
             q = q.filter(PlayerTransactionModel.transaction_status == status_filter)
+        if tx_type and tx_type != "ALL":
+            q = q.filter(PlayerTransactionModel.transaction_type == tx_type)
         rows = q.order_by(desc(PlayerTransactionModel.transaction_date), desc(PlayerTransactionModel.id)).limit(limit).all()
         return [self._serialize_tx(r) for r in rows]
 

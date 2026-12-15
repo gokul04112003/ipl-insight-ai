@@ -30,18 +30,31 @@ class CorrectTradeRequest(BaseModel):
     auction_available: Optional[int] = Field(default=None, ge=0, le=1)
 
 
+class RegisterMissingPlayerRequest(BaseModel):
+    name: str = Field(..., min_length=2, max_length=80)
+    role: str = Field(default="All-Rounder")
+    nationality: str = Field(default="India", min_length=2, max_length=40)
+    team_code: str = Field(default="FREE_AGENT", min_length=2, max_length=16)
+    previous_team: Optional[str] = Field(default=None, max_length=16)
+    transaction_type: str = Field(default="Retained")
+    base_price_cr: float = Field(default=0.5, ge=0.1, le=25.0)
+    source: str = Field(default="Team Intelligence Registry", min_length=2)
+    notes: Optional[str] = Field(default=None)
+
+
 @router.get("")
 def list_trades(
     player_id: Optional[str] = Query(default=None),
     team: Optional[str] = Query(default=None),
     status: Optional[str] = Query(default=None),
-    limit: int = Query(default=50, ge=1, le=250),
+    tx_type: Optional[str] = Query(default=None),
+    limit: int = Query(default=50, ge=1, le=500),
     db: Session = Depends(get_db),
 ):
     repo = IPLRepository(db)
     logs = repo.list_sync_logs(limit=1)
     items = TradeService(db).list_transactions(
-        player_id=player_id, team=team, status_filter=status, limit=limit
+        player_id=player_id, team=team, status_filter=status, tx_type=tx_type, limit=limit
     )
     return {
         "total": len(items),
@@ -74,6 +87,42 @@ def correct_trade(tx_id: int, payload: CorrectTradeRequest, db: Session = Depend
         notes=payload.notes,
         auction_available=payload.auction_available,
     )
+
+
+@router.post("/players")
+def register_missing_player(
+    payload: RegisterMissingPlayerRequest,
+    db: Session = Depends(get_db),
+):
+    return TradeService(db).register_player(
+        name=payload.name,
+        role=payload.role,
+        nationality=payload.nationality,
+        team_code=payload.team_code,
+        previous_team=payload.previous_team,
+        transaction_type=payload.transaction_type,
+        base_price_cr=payload.base_price_cr,
+        source=payload.source,
+        notes=payload.notes,
+    )
+
+
+@router.post("/sync-current-ipl")
+def sync_current_ipl_window(db: Session = Depends(get_db)):
+    from app.data_ingestion.ipl_2027_updates import apply_ipl_2027_updates
+
+    res = apply_ipl_2027_updates(db)
+    IPLRepository(db).record_sync_log(
+        source="Official IPL 2027 Trade & Retention Window",
+        status="success",
+        records=res["trades_added"] + res["releases_added"] + res["players_added"],
+        duplicates_resolved=0,
+        details=(
+            f"Registered {res['players_added']} missing players, "
+            f"{res['trades_added']} trades, {res['releases_added']} releases."
+        ),
+    )
+    return {"status": "success", **res}
 
 
 @router.post("/sync")
