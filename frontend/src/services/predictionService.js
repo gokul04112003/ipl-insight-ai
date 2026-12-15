@@ -21,5 +21,12 @@ export const predictionService = {
   getPlayerCategories: () => httpClient.get('/players/categories'),
   getDataStatus: () => httpClient.get('/data/status'),
   getSyncStatus: () => httpClient.get('/data/sync-status'),
+  getNeonServicesStatus: () => httpClient.get('/data/neon-services'),
+  getAiGatewayModels: () => httpClient.get('/predictions/ai-gateway/models'),
+  getAiScoutingBrief: (playerId, model = null) =>
+    httpClient.post('/predictions/ai-gateway/scouting-brief', {
+      player_id: playerId,
+      ...(model ? { model } : {}),
+    }),
   triggerSync: (payload = {}) => httpClient.post('/data/sync', payload),
 };

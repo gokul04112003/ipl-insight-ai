@@ -30,3 +30,4 @@ ml_engine/data/processed/*.parquet
 *.log
 .DS_Store
 Thumbs.db
+.neon

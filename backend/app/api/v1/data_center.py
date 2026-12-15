@@ -8,6 +8,7 @@ from app.database.connection import get_db
 from app.database.repositories import IPLRepository
 from app.models.db_models import AiPlayerRankingModel
 from app.schemas.api_schemas import DataSyncRequest
+from app.services.neon_services import check_neon_services_status, ping_neon_function
 from ml_engine.models.model_evaluation import load_model_metrics
 from ml_engine.preprocessing.clean_data import PROCESSED_DIR
 
@@ -91,3 +92,13 @@ def trigger_data_sync(payload: DataSyncRequest, db: Session = Depends(get_db)):
         download_latest=payload.download_latest,
         retrain_if_needed=True,
     )
+
+
+@router.get("/neon-services")
+def get_neon_services_status():
+    return check_neon_services_status()
+
+
+@router.get("/neon-services/function-ping")
+def ping_deployed_neon_function():
+    return ping_neon_function("hello")

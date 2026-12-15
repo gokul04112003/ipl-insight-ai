@@ -32,9 +32,10 @@ class Base(DeclarativeBase):
     pass
 
 
-def _ensure_table_columns() -> None:
+def _ensure_table_columns(target_engine=None) -> None:
     """Adds new columns idempotently on pre-existing databases."""
-    inspector = inspect(engine)
+    active_engine = target_engine or engine
+    inspector = inspect(active_engine)
     tables = set(inspector.get_table_names())
 
     migrations = {
@@ -69,7 +70,7 @@ def _ensure_table_columns() -> None:
         },
     }
 
-    with engine.begin() as conn:
+    with active_engine.begin() as conn:
         for table_name, additions in migrations.items():
             if table_name not in tables:
                 continue
@@ -117,8 +118,18 @@ def init_db() -> None:
     else:
         from app.models import db_models  # noqa: F401
 
-        Base.metadata.create_all(bind=engine)
-        _ensure_table_columns()
+        unpooled_url = settings.normalized_unpooled_database_url
+        if unpooled_url:
+            # Neon best practice: use direct unpooled connection for schema migrations/DDL
+            migration_engine = create_engine(unpooled_url, pool_pre_ping=True, future=True)
+            try:
+                Base.metadata.create_all(bind=migration_engine)
+                _ensure_table_columns(migration_engine)
+            finally:
+                migration_engine.dispose()
+        else:
+            Base.metadata.create_all(bind=engine)
+            _ensure_table_columns(engine)
 
     from app.auction.ownership_repair import repair_room_ownership
 

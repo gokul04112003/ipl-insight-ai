@@ -61,6 +61,23 @@ export const authService = {
     return res;
   },
   getMe: () => authRequest('/auth/me', { method: 'GET' }),
+  neonStatus: () => authRequest('/auth/neon/status', { method: 'GET' }),
+  neonRegister: async (email, password, name = null) => {
+    const res = await authRequest('/auth/neon/register', {
+      method: 'POST',
+      body: JSON.stringify({ email, password, ...(name ? { name } : {}) }),
+    });
+    if (res.access_token) setAuthToken(res.access_token);
+    return res;
+  },
+  neonLogin: async (email, password) => {
+    const res = await authRequest('/auth/neon/login', {
+      method: 'POST',
+      body: JSON.stringify({ email, password }),
+    });
+    if (res.access_token) setAuthToken(res.access_token);
+    return res;
+  },
   logout: async () => {
     try {
       await authRequest('/auth/logout', { method: 'POST' });
