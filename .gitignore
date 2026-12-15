@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Environment & Secrets
+.env
+backend/.env
+*.local
+
+# Data & Trained Models (keep directory structure, ignore large raw zips)
+ml_engine/data/raw/*.zip
+ml_engine/data/raw/*.csv
+ml_engine/data/interim/*.csv
+ml_engine/data/interim/*.parquet
+ml_engine/data/processed/*.parquet
+*.db
+*.sqlite3
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db

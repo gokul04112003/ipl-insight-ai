@@ -1,0 +1,13 @@
+{
+  "rf_r2": 0.3729,
+  "rf_mae": 11.896,
+  "xgb_r2": 0.3579,
+  "xgb_mae": 11.771,
+  "ensemble_r2": 0.3715,
+  "ensemble_mae": 11.76,
+  "ensemble_rmse": 14.48,
+  "residual_std": 14.477,
+  "test_samples": 152,
+  "validation_split": "Train <= 2025 / Test 2026",
+  "suitability_r2": 0.52
+}

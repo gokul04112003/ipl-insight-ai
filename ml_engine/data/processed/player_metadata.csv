@@ -1,0 +1,808 @@
+player_id,name,full_name,nationality,is_overseas,age,cricinfo_id,image_url
+a-ashish-reddy,A Ashish Reddy,Ashish Reddy,India,0,35,389605,http://commons.wikimedia.org/wiki/Special:FilePath/Ashish%20Reddy%20at%20Jio%20Cinema%20Studio.jpg
+a-badoni,A Badoni,Ayush Badoni,India,0,27,1151270,
+a-chandila,A Chandila,Ajit Chandila,India,0,43,27783,
+a-chopra,A Chopra,Aakash Chopra,India,0,49,27639,
+a-choudhary,A Choudhary,Aniket Choudhary,India,0,36,527299,
+a-dananjaya,A Dananjaya,Akila Dananjaya,Sri Lanka,1,33,574178,
+a-flintoff,A Flintoff,Andrew Flintoff,England,1,49,12856,http://commons.wikimedia.org/wiki/Special:FilePath/Andrew%20Flintoff.jpg
+a-kamboj,A Kamboj,Anshul Kamboj,India,0,32,1175428,http://commons.wikimedia.org/wiki/Special:FilePath/Anshul%20Kamboj.jpg
+a-kumble,A Kumble,Anil Kumble,India,0,56,30176,http://commons.wikimedia.org/wiki/Special:FilePath/Anil%20Kumble.jpg
+a-manohar,A Manohar,Abhinav Manohar,India,0,32,778963,
+a-mhatre,A Mhatre,Ayush Mhatre,India,0,19,1452455,
+a-mishra,A Mishra,Amit Mishra,India,0,44,31107,http://commons.wikimedia.org/wiki/Special:FilePath/Amit%20Mishra.jpg
+a-mithun,A Mithun,Abhimanyu Mithun,India,0,37,310958,
+a-mukund,A Mukund,Abhinav Mukund,India,0,36,302582,http://commons.wikimedia.org/wiki/Special:FilePath/Abhinav%20Mukund.jpg
+a-nehra,A Nehra,Ashish Nehra,India,0,47,31820,http://commons.wikimedia.org/wiki/Special:FilePath/Ashish%20Nehra%20%286160488612%29%20%28cropped%29.jpg
+a-nel,A Nel,André Nel,South Africa,1,49,46569,http://commons.wikimedia.org/wiki/Special:FilePath/Andre%20Nel%20Bfdefence.jpg
+a-nortje,A Nortje,Anrich Nortje,South Africa,1,33,481979,
+a-raghuvanshi,A Raghuvanshi,Angkrish Raghuvanshi,India,0,22,1292495,
+a-singh,A Singh,Amit Singh,India,0,45,26789,
+a-symonds,A Symonds,Andrew Symonds,Australia,1,51,7702,http://commons.wikimedia.org/wiki/Special:FilePath/Andrew%20Symonds%20flickr1.jpg
+a-tomar,A Tomar,Abhijeet Tomar,India,0,31,1081183,
+a-uniyal,A Uniyal,Amit Uniyal,India,0,45,35586,
+a-zampa,A Zampa,Adam Zampa,Australia,1,34,379504,http://commons.wikimedia.org/wiki/Special:FilePath/Adam%20Zampa%202023.jpg
+aa-bilakhia,AA Bilakhia,Azhar Bilakhia,India,0,40,26946,
+aa-chavan,AA Chavan,Ankeet Chavan,India,0,41,337913,
+aa-jhunjhunwala,AA Jhunjhunwala,Abhishek Jhunjhunwala,India,0,44,29702,
+aa-kazi,AA Kazi,Abrar Kazi,India,0,37,422106,
+aa-kulkarni,AA Kulkarni,AA Kulkarni,India,0,,1403153,
+aa-noffke,AA Noffke,Ashley Noffke,Australia,1,49,6938,http://commons.wikimedia.org/wiki/Special:FilePath/Ashley%20Noffke%202010.jpg
+ab-agarkar,AB Agarkar,Ajit Agarkar,India,0,49,26184,http://commons.wikimedia.org/wiki/Special:FilePath/Ajit%20Agarkar.jpg
+ab-barath,AB Barath,Adrian Barath,India,0,36,274926,
+ab-de-villiers,AB de Villiers,AB de Villiers,South Africa,1,42,44936,http://commons.wikimedia.org/wiki/Special:FilePath/AB%20de%20Villiers%20glove.jpg
+ab-dinda,AB Dinda,Ashok Dinda,India,0,42,227712,
+ab-mcdonald,AB McDonald,Andrew McDonald,Australia,1,45,6553,http://commons.wikimedia.org/wiki/Special:FilePath/Andrew%20McDonald%202010.jpg
+abdul-basith,Abdul Basith,Abdul Basith,India,0,28,1287067,
+abdul-samad,Abdul Samad,Abdul Samad,India,0,25,1175485,http://commons.wikimedia.org/wiki/Special:FilePath/Abdul%20Samad.png
+abdur-razzak,Abdur Razzak,Abdur Razzak,Bangladesh,1,44,56283,http://commons.wikimedia.org/wiki/Special:FilePath/Adbur%20Razzak%20bowling%202010.jpg
+abhinandan-singh,Abhinandan Singh,Abhinandan Singh,India,0,,1449085,
+abhishek-sharma,Abhishek Sharma,Abhishek Sharma,India,0,26,1070183,
+abishek-porel,Abishek Porel,Abishek Porel,India,0,24,1277545,
+ac-blizzard,AC Blizzard,Aiden Blizzard,New Zealand,1,42,4498,http://commons.wikimedia.org/wiki/Special:FilePath/Aiden%20Blizzard.jpg
+ac-gilchrist,AC Gilchrist,Adam Gilchrist,Australia,1,55,5390,http://commons.wikimedia.org/wiki/Special:FilePath/Adam%20Gilchrist%20of%20Australia%20%28cropped%29.jpg
+ac-thomas,AC Thomas,Alfonso Thomas,South Africa,1,49,47569,http://commons.wikimedia.org/wiki/Special:FilePath/Alfonso%20Thomas%201.jpg
+ac-voges,AC Voges,Adam Voges,Australia,1,47,8119,http://commons.wikimedia.org/wiki/Special:FilePath/Adam%20Voges.jpg
+ad-hales,AD Hales,Alex Hales,Australia,1,37,249866,http://commons.wikimedia.org/wiki/Special:FilePath/Alex%20Hales%202.JPG
+ad-mascarenhas,AD Mascarenhas,Dimitri Mascarenhas,New Zealand,1,49,16932,
+ad-mathews,AD Mathews,Angelo Mathews,Sri Lanka,1,39,49764,http://commons.wikimedia.org/wiki/Special:FilePath/Angelo%20Mathews.jpg
+ad-nath,AD Nath,Akshdeep Nath,India,0,33,500360,
+ad-russell,AD Russell,Andre Russell,Australia,1,38,276298,http://commons.wikimedia.org/wiki/Special:FilePath/Andre%20Russell.jpg
+af-milne,AF Milne,Adam Milne,New Zealand,1,34,450860,
+ag-murtaza,AG Murtaza,Ali Murtaza,India,0,36,26490,
+ag-paunikar,AG Paunikar,Amit Paunikar,India,0,38,324444,
+aj-finch,AJ Finch,Aaron Finch,Australia,1,40,5334,http://commons.wikimedia.org/wiki/Special:FilePath/Aaron%20Finch.jpg
+aj-hosein,AJ Hosein,Akeal Hosein,India,0,33,530812,
+aj-turner,AJ Turner,Ashton Turner,Australia,1,33,500268,http://commons.wikimedia.org/wiki/Special:FilePath/ASHTON%20TURNER%20%2815520068750%29.jpg
+aj-tye,AJ Tye,Andrew Tye,Australia,1,40,459508,http://commons.wikimedia.org/wiki/Special:FilePath/2018.02.03.20.38.56-AUSvNZL%20T20%20NZL%20innings%2C%20SCG-0001%20%2838618205890%29%20%28Tye%20cropped%29.jpg
+ak-markram,AK Markram,Aiden Markram,South Africa,1,32,600498,http://commons.wikimedia.org/wiki/Special:FilePath/Aiden%20Markram.jpg
+akash-deep,Akash Deep,Akash Deep,India,0,29,1176959,http://commons.wikimedia.org/wiki/Special:FilePath/Akash%20Deep.jpg
+akash-madhwal,Akash Madhwal,Akash Mandwaal,India,0,33,1206039,
+akash-singh,Akash Singh,Akash Singh,India,0,24,1175458,
+akshat-raghuwanshi,Akshat Raghuwanshi,Akshat Raghuwanshi,India,0,23,1300795,
+al-menaria,AL Menaria,Ashok Menaria,India,0,36,371150,
+am-ghazanfar,AM Ghazanfar,Allah Mohammad Ghazanfar,Afghanistan,1,19,1326798,
+am-nayar,AM Nayar,Abhishek Nayar,India,0,43,32091,
+am-rahane,AM Rahane,Ajinkya Rahane,India,0,38,277916,http://commons.wikimedia.org/wiki/Special:FilePath/Ajinkya%20Rahane.jpg
+am-salvi,AM Salvi,Aavishkar Salvi,India,0,45,34264,
+aman-hakim-khan,Aman Hakim Khan,Aman Hakim Khan,India,0,30,1254269,
+an-ahmed,AN Ahmed,Abu Nechim,India,0,38,228430,http://commons.wikimedia.org/wiki/Special:FilePath/Abu%20Nechim.jpg
+an-ghosh,AN Ghosh,Arindam Ghosh,India,0,40,220435,
+anand-rajan,Anand Rajan,Anand Rajan,India,0,39,26797,
+aniket-verma,Aniket Verma,Aniket Verma,India,0,24,1409976,
+anirudh-singh,Anirudh Singh,Anirudh Singh,India,0,46,26252,
+ankit-sharma,Ankit Sharma,Ankit Sharma,India,0,35,422992,
+ankit-soni,Ankit Soni,Ankit Soni,India,0,33,1083128,
+anmolpreet-singh,Anmolpreet Singh,Anmolpreet Singh,India,0,,851261,
+anuj-rawat,Anuj Rawat,Anuj Rawat,India,0,27,1123073,
+anureet-singh,Anureet Singh,Anureet Singh,India,0,38,376324,
+ap-dole,AP Dole,Aditya Dole,India,0,39,236694,
+ap-majumdar,AP Majumdar,Anustup Majumdar,India,0,42,31750,
+ap-tare,AP Tare,Aditya Tare,India,0,39,333904,http://commons.wikimedia.org/wiki/Special:FilePath/Aditya%20Tare.jpg
+ar-bawne,AR Bawne,Ankit Bawne,India,0,33,327123,
+ar-patel,AR Patel,Axar Patel,India,0,32,554691,http://commons.wikimedia.org/wiki/Special:FilePath/Axar.Patel.jpg
+arjun-tendulkar,Arjun Tendulkar,Arjun Tendulkar,India,0,27,1148776,http://commons.wikimedia.org/wiki/Special:FilePath/Sachin%20Tendulkar%20family%20%28cropped%29.jpg
+arshad-khan,Arshad Khan,Arshad Khan,Pakistan,1,55,39005,
+arshad-khan-2,Arshad Khan (2),Arshad Khan,India,0,28,1244751,
+arshdeep-singh,Arshdeep Singh,Arshdeep Singh,India,0,27,1125976,http://commons.wikimedia.org/wiki/Special:FilePath/Arshdeep%20Singh%20in%20PMO%20New%20Delhi.jpg
+as-joseph,AS Joseph,Alzarri Joseph,Antigua and Barbuda,1,30,670031,
+as-rajpoot,AS Rajpoot,Ankit Rajpoot,India,0,33,591650,
+as-raut,AS Raut,Abhishek Raut,India,0,39,230593,
+as-roy,AS Roy,Anukul Roy priyansh Kumar,India,0,28,1079839,
+as-yadav,AS Yadav,Arjun Yadav,India,0,44,36110,
+ashok-sharma,Ashok Sharma,Ashok Sharma,India,0,24,1299879,
+ashutosh-sharma,Ashutosh Sharma,Ashutosh Sharma,India,0,28,1131978,
+ashwani-kumar,Ashwani Kumar,Ashwani Kumar,India,0,25,1209126,
+at-carey,AT Carey,Alex Carey,Australia,1,35,326434,http://commons.wikimedia.org/wiki/Special:FilePath/Wicket-keeper%20Alex%20Carey%20at%20Perth%20Stadium%2C%20First%20Test%20Australia%20versus%20West%20Indies%2C%202%20December%202022%2005.jpg
+at-rayudu,AT Rayudu,Ambati Rayudu,India,0,41,33141,http://commons.wikimedia.org/wiki/Special:FilePath/Ambati%20Rayudu.jpg
+atharva-taide,Atharva Taide,Atharva Taide,India,0,26,1125958,
+au-rashid,AU Rashid,Adil Rashid,England,1,38,244497,http://commons.wikimedia.org/wiki/Special:FilePath/Adil%20Rashid%20sharp.jpg
+auk-pathan,AUK Pathan,Asad Ullah Khan Pathan,India,0,42,430401,
+auqib-nabi,Auqib Nabi,Auqib Nabi,India,0,30,1159732,
+avesh-khan,Avesh Khan,Avesh Khan,India,0,30,694211,
+azhar-mahmood,Azhar Mahmood,Azhar Mahmood,New Zealand,1,51,39024,http://commons.wikimedia.org/wiki/Special:FilePath/Azhar%20Mahmood.jpg
+azmatullah-omarzai,Azmatullah Omarzai,Azmatullah Omarzai,Afghanistan,1,26,819429,
+b-akhil,B Akhil,Balachandra Akhil,India,0,41,26206,
+b-chipli,B Chipli,Bharat Chipli,India,0,43,27685,
+b-geeves,B Geeves,Brett Geeves,Australia,1,44,5472,http://commons.wikimedia.org/wiki/Special:FilePath/Brett%20Geeves.jpg
+b-indrajith,B Indrajith,Baba Indrajith,India,0,32,477069,
+b-kumar,B Kumar,Bhuvneshwar Kumar,India,0,36,326016,http://commons.wikimedia.org/wiki/Special:FilePath/Bhuvneshwar%20kumar%20With%20Rashid%20Zirak%20%28Bhuvneshwar%20Kumar%20cropped%29.jpg
+b-laughlin,B Laughlin,Ben Laughlin,Australia,1,44,315623,
+b-lee,B Lee,Brett Lee,New Zealand,1,50,6278,http://commons.wikimedia.org/wiki/Special:FilePath/Brett%20lee.JPG
+b-muzarabani,B Muzarabani,Blessing Muzarabani,Zimbabwe,1,30,827051,
+b-sai-sudharsan,B Sai Sudharsan,Sai Sudharsan,India,0,26,1151288,
+b-stanlake,B Stanlake,Billy Stanlake,Australia,1,32,533042,http://commons.wikimedia.org/wiki/Special:FilePath/2018.02.03.19.47.57-Billy%20Stanlake%20%2840429028151%29.jpg
+b-sumanth,B Sumanth,Bodapati Sumanth,India,0,38,253798,
+ba-bhatt,BA Bhatt,Bhargav Bhatt,India,0,36,433410,
+ba-stokes,BA Stokes,Ben Stokes,New Zealand,1,35,311158,http://commons.wikimedia.org/wiki/Special:FilePath/BEN%20STOKES%20%2811704837023%29%20%28cropped%29.jpg
+basil-thampi,Basil Thampi,Basil Thampi,India,0,33,732291,
+baw-mendis,BAW Mendis,Ajantha Mendis,Sri Lanka,1,41,268739,http://commons.wikimedia.org/wiki/Special:FilePath/Mendis%20bowling.jpg
+bb-mccullum,BB McCullum,Brendon McCullum,New Zealand,1,45,37737,http://commons.wikimedia.org/wiki/Special:FilePath/England%20vs.%20New%20Zealand%202015%20%283%29%20%28McCullum%20further%20cropped%29.jpg
+bb-samantray,BB Samantray,Biplab Samantray,India,0,38,430125,
+bb-sran,BB Sran,Brainder Sran,India,0,34,537126,
+bcj-cutting,BCJ Cutting,Ben Cutting,Australia,1,39,230371,http://commons.wikimedia.org/wiki/Special:FilePath/Brisbane%20Heat%20vs%20Melbourne%20Stars%20T20%2015.jpg
+be-hendricks,BE Hendricks,Beuran Hendricks,South Africa,1,36,379927,
+bipul-sharma,Bipul Sharma,Bipul Sharma,India,0,43,35928,
+bj-dwarshuis,BJ Dwarshuis,Ben Dwarshuis,Australia,1,32,679567,http://commons.wikimedia.org/wiki/Special:FilePath/20261111%20Dwarshuis.jpg
+bj-haddin,BJ Haddin,Brad Haddin,Australia,1,49,5560,http://commons.wikimedia.org/wiki/Special:FilePath/Brad%20Haddin%20at%20Test%202010.jpg
+bj-hodge,BJ Hodge,Brad Hodge,New Zealand,1,51,5674,http://commons.wikimedia.org/wiki/Special:FilePath/Brad%20Hodge%202008.jpg
+bj-rohrer,BJ Rohrer,Ben Rohrer,Australia,1,45,7547,http://commons.wikimedia.org/wiki/Special:FilePath/Ben%20Rohrer.jpg
+bkg-mendis,BKG Mendis,Kusal Mendis,Sri Lanka,1,31,629074,
+bmaj-mendis,BMAJ Mendis,Jeevan Mendis,Sri Lanka,1,43,49700,
+br-dunk,BR Dunk,Ben Dunk,Australia,1,39,388678,
+br-sharath,BR Sharath,BR Sharath,India,0,30,917231,
+brijesh-sharma,Brijesh Sharma,Brijesh Sharma,India,0,,1515046,
+bw-hilfenhaus,BW Hilfenhaus,Ben Hilfenhaus,Australia,1,43,5941,http://commons.wikimedia.org/wiki/Special:FilePath/Ben%20Hilfenhaus%202009.jpg
+c-bosch,C Bosch,Corbin Bosch,South Africa,1,32,594322,
+c-connolly,C Connolly,Cooper Connolly,Australia,1,23,1210488,
+c-de-grandhomme,C de Grandhomme,Colin de Grandhomme,New Zealand,1,40,55395,http://commons.wikimedia.org/wiki/Special:FilePath/2018.02.03.20.52.20-AUSvNZL%20T20%20NZL%20innings%2C%20SCG%20%2838618201470%29%20%28de%20Grandhomme%20cropped%29.jpg
+c-ganapathy,C Ganapathy,C. Ganapathy,India,0,45,28764,
+c-green,C Green,Cameron Green,Australia,1,27,1076713,http://commons.wikimedia.org/wiki/Special:FilePath/Jermaine%20Blackwood%20batting%20and%20Cameron%20Green%20bowling%20at%20Perth%20Stadium%2C%20First%20Test%20Australia%20versus%20West%20Indies%2C%202%20December%202022%2004.jpg
+c-madan,C Madan,Chandan Madan,India,0,44,31104,
+c-munro,C Munro,Colin Munro,New Zealand,1,39,232359,http://commons.wikimedia.org/wiki/Special:FilePath/Colin%20Munro%20with%20the%20Sydney%20Sixers.jpg
+c-nanda,C Nanda,Chetanya Nanda,India,0,47,32093,
+c-sakariya,C Sakariya,Chetan Sakariya,India,0,28,1131754,
+ca-ingram,CA Ingram,Colin Ingram,South Africa,1,41,45705,
+ca-lynn,CA Lynn,Chris Lynn,Australia,1,36,326637,http://commons.wikimedia.org/wiki/Special:FilePath/Brisbane%20Heat%20vs%20Melbourne%20Stars%20T20%207.jpg
+ca-pujara,CA Pujara,Cheteshwar Pujara,India,0,38,32540,http://commons.wikimedia.org/wiki/Special:FilePath/CHETESHWAR%20PUJARA%20%2816007168057%29.jpg
+ch-gayle,CH Gayle,CH Gayle,Australia,1,47,51880,http://commons.wikimedia.org/wiki/Special:FilePath/ChrisGayle%20Cropped.jpg
+ch-morris,CH Morris,Chris Morris,South Africa,1,39,439952,
+cj-anderson,CJ Anderson,Corey Anderson,New Zealand,1,36,277662,
+cj-dala,CJ Dala,Junior Dala,South Africa,1,36,545467,
+cj-ferguson,CJ Ferguson,Callum Ferguson,Australia,1,42,5236,http://commons.wikimedia.org/wiki/Special:FilePath/Callum%20Ferguson.jpg
+cj-green,CJ Green,Chris Green,Australia,1,33,787073,http://commons.wikimedia.org/wiki/Special:FilePath/Cricketer%20Chris%20Green%20Oran%20Park%2026%20October%202025.jpg
+cj-jordan,CJ Jordan,Chris Jordan,England,1,38,288992,http://commons.wikimedia.org/wiki/Special:FilePath/The%20Prime%20Minister%20welcomes%20the%20World%20Cup%20winning%20cricketers%20%2852764885608%29.jpg
+cj-mckay,CJ McKay,Clint McKay,Australia,1,43,6903,http://commons.wikimedia.org/wiki/Special:FilePath/Clint%20McKay.jpg
+ck-kapugedera,CK Kapugedera,Chamara Kapugedera,Sri Lanka,1,39,209457,
+ck-langeveldt,CK Langeveldt,Charl Langeveldt,South Africa,1,51,45963,
+cl-white,CL White,Cameron White,Australia,1,43,8291,http://commons.wikimedia.org/wiki/Special:FilePath/Cameron%20White.jpg
+cm-gautam,CM Gautam,Muralidharen Gautam,India,0,40,302208,
+cr-brathwaite,CR Brathwaite,Carlos Brathwaite,India,0,38,457249,http://commons.wikimedia.org/wiki/Special:FilePath/Carlos%20Brathwaite.jpg
+cr-woakes,CR Woakes,Chris Woakes,England,1,37,247235,http://commons.wikimedia.org/wiki/Special:FilePath/Chris%20Woakes%202022.jpg
+crd-fernando,CRD Fernando,Dilhara Fernando,Sri Lanka,1,47,48835,http://commons.wikimedia.org/wiki/Special:FilePath/Dilhara%20Fernando.jpg
+cv-varun,CV Varun,Varun Chakravarthy,India,0,35,1108375,
+d-brevis,D Brevis,Dewald Brevis,South Africa,1,23,1070665,
+d-du-preez,D du Preez,Dillon du Preez,South Africa,1,45,44938,
+d-ferreira,D Ferreira,Donavon Ferreira,India,0,28,698315,
+d-jansen,D Jansen,D Jansen,India,0,,1058501,
+d-kalyankrishna,D Kalyankrishna,Doddapaneni Kalyankrishna,India,0,42,30719,
+d-madushanka,D Madushanka,Dilshan Madushanka,India,0,26,793007,
+d-padikkal,D Padikkal,Devdutt Padikkal,India,0,26,1119026,http://commons.wikimedia.org/wiki/Special:FilePath/Devdutt%20Padikkal.jpg
+d-pretorius,D Pretorius,Dwaine Pretorius,South Africa,1,37,327830,
+d-salunkhe,D Salunkhe,Dinesh Salunkhe,India,0,44,278482,
+d-wiese,D Wiese,David Wiese,South Africa,1,41,221140,http://commons.wikimedia.org/wiki/Special:FilePath/DAVID%20WIESE%20%2815702924581%29.jpg
+da-miller,DA Miller,David Miller,South Africa,1,37,321777,http://commons.wikimedia.org/wiki/Special:FilePath/DAVID%20MILLER%20%2815704846295%29.jpg
+da-payne,DA Payne,David Payne,England,1,35,362710,
+da-warner,DA Warner,David Warner,New Zealand,1,40,219889,http://commons.wikimedia.org/wiki/Special:FilePath/David%20Warner.jpg
+daj-bracewell,DAJ Bracewell,Doug Bracewell,New Zealand,1,36,362541,
+db-das,DB Das,Debabrata Das,India,0,40,328163,
+db-ravi-teja,DB Ravi Teja,Dwaraka Ravi Teja,India,0,39,237701,
+de-bollinger,DE Bollinger,Doug Bollinger,Australia,1,45,4508,http://commons.wikimedia.org/wiki/Special:FilePath/Doug%20Bollinger.jpg
+dg-nalkande,DG Nalkande,Darshan Nalkande,India,0,28,1111917,
+dh-yagnik,DH Yagnik,Dishant Yagnik,India,0,43,36071,
+dhruv-jurel,Dhruv Jurel,Dhruv Jurel,India,0,25,1175488,http://commons.wikimedia.org/wiki/Special:FilePath/Dhruv%20Jurel.jpg
+dj-bravo,DJ Bravo,Dwayne Bravo,Trinidad and Tobago,1,43,51439,http://commons.wikimedia.org/wiki/Special:FilePath/Dwayne%20Bravo%202010.jpg
+dj-harris,DJ Harris,Daniel Harris,New Zealand,1,46,5583,http://commons.wikimedia.org/wiki/Special:FilePath/Daniel%20Harris.jpg
+dj-hooda,DJ Hooda,Deepak Hooda,India,0,31,497121,
+dj-hussey,DJ Hussey,David Hussey,Australia,1,49,5766,http://commons.wikimedia.org/wiki/Special:FilePath/David%20Hussey%202.jpg
+dj-jacobs,DJ Jacobs,Davy Jacobs,South Africa,1,44,45782,
+dj-malan,DJ Malan,Dawid Malan,England,1,39,236489,http://commons.wikimedia.org/wiki/Special:FilePath/Dawid%20Malan.jpg
+dj-mitchell,DJ Mitchell,Daryl Mitchell,New Zealand,1,38,381743,
+dj-muthuswami,DJ Muthuswami,Domnic Joseph,India,0,45,528985,
+dj-thornely,DJ Thornely,Dominic Thornely,Australia,1,48,8002,http://commons.wikimedia.org/wiki/Special:FilePath/Dominic%20Thornley.jpg
+dj-willey,DJ Willey,David Willey,New Zealand,1,36,308251,http://commons.wikimedia.org/wiki/Special:FilePath/David%20Willey%20%2851223172836%29.jpg
+djg-sammy,DJG Sammy,Darren Sammy,Saint Lucia,1,42,53115,http://commons.wikimedia.org/wiki/Special:FilePath/DARREN%20SAMMY.jpg
+djm-short,DJM Short,D'Arcy Short,Australia,1,36,308798,http://commons.wikimedia.org/wiki/Special:FilePath/2018.02.03.20.04.13-AUSvNZL%20T20%20NZL%20innings%2C%20SCG%20%2825557959457%29.jpg
+dl-chahar,DL Chahar,Deepak Chahar,India,0,54,447261,http://commons.wikimedia.org/wiki/Special:FilePath/Deepak%20Chahar.jpg
+dl-vettori,DL Vettori,Daniel Vettori,New Zealand,1,47,38710,http://commons.wikimedia.org/wiki/Special:FilePath/Daniel%20Vettori%2C%20Dunedin%2C%20NZ%2C%202009.jpg
+dm-bravo,DM Bravo,Darren Bravo,India,0,37,277472,
+dnt-zoysa,DNT Zoysa,Nuwan Zoysa,Sri Lanka,1,48,51050,
+dp-conway,DP Conway,Devon Conway,South Africa,1,35,379140,
+dp-nannes,DP Nannes,Dirk Nannes,New Zealand,1,40,6981,http://commons.wikimedia.org/wiki/Special:FilePath/Dirk%20nannes.jpg
+dp-vijaykumar,DP Vijaykumar,Paidikalva Vijaykumar,India,0,40,272949,
+dpmd-jayawardene,DPMD Jayawardene,Mahela Jayawardene,Sri Lanka,1,49,49289,http://commons.wikimedia.org/wiki/Special:FilePath/Mahela%20Jayawardene.jpg
+dr-martyn,DR Martyn,Damien Martyn,Australia,1,55,6513,http://commons.wikimedia.org/wiki/Special:FilePath/Damien%20martyn.jpg
+dr-sams,DR Sams,Daniel Sams,Australia,1,34,826901,http://commons.wikimedia.org/wiki/Special:FilePath/Daniel%20Sams%20Batting.jpg
+dr-shorey,DR Shorey,Dhruv Shorey,India,0,34,590327,
+dr-smith,DR Smith,Dwayne Smith,Barbados,1,43,53118,http://commons.wikimedia.org/wiki/Special:FilePath/DWAYNE%20SMITH.jpg
+ds-kulkarni,DS Kulkarni,Dhawal Kulkarni,India,0,38,277955,
+ds-lehmann,DS Lehmann,Darren Lehmann,Australia,1,56,6285,http://commons.wikimedia.org/wiki/Special:FilePath/DARREN%20LEHMANN%20%2811705311686%29.jpg
+ds-rathi,DS Rathi,DS Rathi,India,0,,1460529,
+dt-christian,DT Christian,Daniel Christian,Australia,1,43,4864,http://commons.wikimedia.org/wiki/Special:FilePath/Daniel%20Christian.jpg
+dt-patil,DT Patil,Devraj Patil,India,0,42,32389,
+dv-malewar,DV Malewar,DV Malewar,India,0,,1421992,
+dw-steyn,DW Steyn,Dale Steyn,South Africa,1,43,47492,http://commons.wikimedia.org/wiki/Special:FilePath/Dale%20Steyn%20YM.jpg
+e-lewis,E Lewis,Evin Lewis,India,0,34,431901,
+e-malinga,E Malinga,Eshan Malinga,India,0,25,1306214,
+ejg-morgan,EJG Morgan,Eoin Morgan,England,1,40,24598,http://commons.wikimedia.org/wiki/Special:FilePath/Eoin%20morgan.jpg
+er-dwivedi,ER Dwivedi,Eklavya Dwivedi,India,0,38,340841,
+f-behardien,F Behardien,Farhaan Behardien,South Africa,1,43,44410,http://commons.wikimedia.org/wiki/Special:FilePath/FARHAAN%20BERHARDIEN%20%2815681095246%29.jpg
+f-du-plessis,F du Plessis,Faf du Plessis,South Africa,1,42,44828,http://commons.wikimedia.org/wiki/Special:FilePath/Faf%20du%20Plessis%202019%20Boxing%20Day.jpg
+fa-allen,FA Allen,Fabian Allen,Jamaica,1,31,670013,
+fazalhaq-farooqi,Fazalhaq Farooqi,Fazalhaq Farooqi,Afghanistan,1,26,974175,http://commons.wikimedia.org/wiki/Special:FilePath/Fazalhaq%20Farooqi.jpg
+fh-allen,FH Allen,Finn Allen,New Zealand,1,27,959759,
+fh-edwards,FH Edwards,Fidel Edwards,Barbados,1,44,51782,http://commons.wikimedia.org/wiki/Special:FilePath/Fidel%20Edwards%20%281%29.jpg
+fy-fazal,FY Fazal,Faiz Fazal,India,0,41,28671,
+g-coetzee,G Coetzee,Gerald Coetzee,South Africa,1,26,596010,http://commons.wikimedia.org/wiki/Special:FilePath/RSA%20vs%20AUS%20Day%202%20-%20Gerald%20Coetzee.jpg
+g-gambhir,G Gambhir,Gautam Gambhir,India,0,45,28763,http://commons.wikimedia.org/wiki/Special:FilePath/Gautam%20Gambhir%203.jpg
+gagandeep-singh,Gagandeep Singh,Gagandeep Singh,India,0,45,28758,
+gb-hogg,GB Hogg,Brad Hogg,Australia,1,55,5681,http://commons.wikimedia.org/wiki/Special:FilePath/BradleyHogg%20%28cropped%29.jpg
+gc-smith,GC Smith,Graeme Smith,South Africa,1,45,47270,http://commons.wikimedia.org/wiki/Special:FilePath/Graeme%20Smith%20portrait.jpg
+gc-viljoen,GC Viljoen,Hardus Viljoen,South Africa,1,37,375126,
+gd-mcgrath,GD McGrath,Glenn McGrath,Australia,1,56,6565,http://commons.wikimedia.org/wiki/Special:FilePath/Glenn%20McGrath%20Portrait%2C%202011%2C%20jjron.jpg
+gd-phillips,GD Phillips,Glenn Phillips,New Zealand,1,30,823509,http://commons.wikimedia.org/wiki/Special:FilePath/Glenn%20Phillips.jpg
+gf-linde,GF Linde,George Linde,South Africa,1,35,481875,
+gh-vihari,GH Vihari,Hanuma Vihari,India,0,33,452044,http://commons.wikimedia.org/wiki/Special:FilePath/Hanuma%20Vihari.png
+ghs-garton,GHS Garton,George Garton,England,1,29,643433,
+gj-bailey,GJ Bailey,George Bailey,Australia,1,44,4451,http://commons.wikimedia.org/wiki/Special:FilePath/George%20Bailey%202008.jpg
+gj-maxwell,GJ Maxwell,Glenn Maxwell,Australia,1,38,325026,http://commons.wikimedia.org/wiki/Special:FilePath/Glenn%20Maxwell%203.jpg
+gr-napier,GR Napier,Graham Napier,New Zealand,1,46,17991,http://commons.wikimedia.org/wiki/Special:FilePath/Graham%20Napier.jpg
+gs-sandhu,GS Sandhu,Gurinder Sandhu,Australia,1,33,499660,
+gulbadin-naib,Gulbadin Naib,Gulbudeen Naib,Pakistan,1,35,352048,http://commons.wikimedia.org/wiki/Special:FilePath/Gulbadin%20Naib.jpg
+gurjapneet-singh,Gurjapneet Singh,Gurjapneet Singh,India,0,28,1269869,
+gurkeerat-singh,Gurkeerat Singh,Gurkeerat Singh,India,0,36,537124,
+gurnoor-brar,Gurnoor Brar,Gurnoor Brar,India,0,26,1287033,
+h-das,H Das,Halhadar Das,India,0,40,236810,
+h-klaasen,H Klaasen,Heinrich Klaasen,South Africa,1,35,436757,
+h-sharma,H Sharma,Himanshu Sharma,India,0,28,1350761,
+harbhajan-singh,Harbhajan Singh,Harbhajan Singh,India,0,46,29264,http://commons.wikimedia.org/wiki/Special:FilePath/Harbhajan%20Singh%27s%20Pepsi%20promotional%20event%20%27Change%20The%20Game%27.jpg
+harmeet-singh,Harmeet Singh,Harmeet Singh,India,0,39,391128,
+harmeet-singh-2,Harmeet Singh (2),Harmeet Singh,India,0,34,422847,
+harpreet-brar,Harpreet Brar,Harpreet Brar,India,0,31,1168641,
+harpreet-singh,Harpreet Singh,Harpreet Singh,India,0,35,340854,http://commons.wikimedia.org/wiki/Special:FilePath/Harpreet%20Singh%20Bhatia.jpg
+harsh-dubey,Harsh Dubey,Harsh Dubey,India,0,24,1216159,
+harshit-rana,Harshit Rana,Harshit Rana,India,0,24,1312645,
+hc-brook,HC Brook,Harry Brook,England,1,27,911707,http://commons.wikimedia.org/wiki/Special:FilePath/Harry%20Brook%20%2851225504151%29%20%28cropped%29.jpg
+he-van-der-dussen,HE van der Dussen,HE van der Dussen,South Africa,1,37,337790,
+hf-gurney,HF Gurney,Harry Gurney,England,1,40,244639,http://commons.wikimedia.org/wiki/Special:FilePath/3%2003%20Harry%20Gurney.jpg
+hh-gibbs,HH Gibbs,Herschelle Gibbs,South Africa,1,52,45224,http://commons.wikimedia.org/wiki/Special:FilePath/Herschelle%20Gibbs.jpg
+hh-pandya,HH Pandya,Hardik Pandya,India,0,33,625371,http://commons.wikimedia.org/wiki/Special:FilePath/Hardik%20Pandya%20in%20PMO%20New%20Delhi.jpg
+himmat-singh,Himmat Singh,Himmat Singh,India,0,30,805235,
+hm-amla,HM Amla,Hashim Amla,South Africa,1,43,43906,http://commons.wikimedia.org/wiki/Special:FilePath/Hashim%20Amla%20fielding.jpg
+hr-shokeen,HR Shokeen,Hrithik Shokeen,India,0,26,1175423,
+hv-patel,HV Patel,Harshal Patel,India,0,36,390481,
+i-malhotra,I Malhotra,Ishan Malhotra,India,0,42,31088,
+i-sharma,I Sharma,Ishant Sharma,India,0,38,236779,http://commons.wikimedia.org/wiki/Special:FilePath/Ishant%20Sharma%20bowling.JPG
+i-udana,I Udana,Isuru Udana,Sri Lanka,1,38,328026,
+ic-pandey,IC Pandey,Ishwar Pandey,India,0,37,447439,
+ic-porel,IC Porel,Ishan Porel,India,0,28,967603,
+ik-pathan,IK Pathan,Irfan Pathan,India,0,42,32685,http://commons.wikimedia.org/wiki/Special:FilePath/Irfan%20Pathan72.jpg
+imran-tahir,Imran Tahir,Imran Tahir,South Africa,1,47,40618,http://commons.wikimedia.org/wiki/Special:FilePath/Imran%20Tahir.jpg
+iqbal-abdulla,Iqbal Abdulla,Iqbal Abdulla,India,0,37,277237,
+ir-jaggi,IR Jaggi,Ishank Jaggi,India,0,37,279554,
+is-sodhi,IS Sodhi,Ish Sodhi,New Zealand,1,34,559066,http://commons.wikimedia.org/wiki/Special:FilePath/2018.02.03.20.52.20-AUSvNZL%20T20%20NZL%20innings%2C%20SCG%20%2838618201470%29%20%28Sodhi%20cropped%29.jpg
+ishan-kishan,Ishan Kishan,Ishan Kishan,India,0,28,720471,http://commons.wikimedia.org/wiki/Special:FilePath/Ishan%20Kishan.jpg
+j-arunkumar,J Arunkumar,J. Arunkumar,India,0,51,26291,
+j-botha,J Botha,Johan Botha,South Africa,1,44,44149,http://commons.wikimedia.org/wiki/Special:FilePath/Johan%20Botha.jpg
+j-fraser-mcgurk,J Fraser-McGurk,Jake Fraser-McGurk,India,0,24,1168049,
+j-little,J Little,Joshua Little,India,0,27,928067,
+j-overton,J Overton,Jamie Overton,England,1,32,510530,http://commons.wikimedia.org/wiki/Special:FilePath/Jamie%20Overton.jpg
+j-suchith,J Suchith,Jagadeesha Suchith,India,0,32,527663,
+j-syed-mohammad,J Syed Mohammad,Syed Mohammed,India,0,43,35261,
+j-theron,J Theron,Rusty Theron,South Africa,1,41,223642,
+j-yadav,J Yadav,Jayant Yadav,India,0,36,447587,
+ja-duffy,JA Duffy,Jacob Duffy,Pakistan,1,25,547766,http://commons.wikimedia.org/wiki/Special:FilePath/Jacob%20Duffy.jpg
+ja-morkel,JA Morkel,Albie Morkel,South Africa,1,45,46248,http://commons.wikimedia.org/wiki/Special:FilePath/Albie%20Morkel%202.jpg
+ja-richardson,JA Richardson,Jhye Richardson,Australia,1,30,774223,
+jalaj-s-saxena,Jalaj S Saxena,Jalaj Saxena,India,0,39,237199,
+jaskaran-singh,Jaskaran Singh,Jaskaran Singh,India,0,37,376102,
+jc-archer,JC Archer,Jofra Archer,Barbados,1,31,669855,http://commons.wikimedia.org/wiki/Special:FilePath/Australia%20captain%20wicketkeeper%20Tim%20Paine%20and%20spin%20bowler%20Nathan%20Lyon%20of%20Australia%20discuss%20tactics%20as%20Jofra%20Archer%20walks%20to%20the%20wicket%20on%20Day%204%20of%20the%203rd%20Test%20of%20the%202019%20Ashes%20at%20Headingley%20%2848630967226%29%20%28Archer%20cropped%29.jpg
+jc-buttler,JC Buttler,Jos Buttler,Australia,1,36,308967,http://commons.wikimedia.org/wiki/Special:FilePath/Jos%20Buttler%202017.jpg
+jd-ryder,JD Ryder,Jesse Ryder,New Zealand,1,42,38373,
+jd-unadkat,JD Unadkat,Jaydev Unadkat,India,0,34,390484,http://commons.wikimedia.org/wiki/Special:FilePath/2%2009%20Jaydev%20Unadkat%201.jpg
+jdp-oram,JDP Oram,Jacob Oram,New Zealand,1,48,38062,
+jds-neesham,JDS Neesham,James Neesham,New Zealand,1,36,355269,
+je-root,JE Root,Joe Root,England,1,35,303669,http://commons.wikimedia.org/wiki/Special:FilePath/England%20captain%20Joe%20Root%202019.jpg
+je-taylor,JE Taylor,Jerome Taylor,India,0,42,53191,http://commons.wikimedia.org/wiki/Special:FilePath/Jerome%20Taylor%20%281%29.jpg
+jec-franklin,JEC Franklin,James Franklin,New Zealand,1,46,37004,http://commons.wikimedia.org/wiki/Special:FilePath/James%20Franklin%20and%20Joe%20Burns.jpg
+jg-bethell,JG Bethell,Jacob Bethell,India,0,23,1194959,
+jh-kallis,JH Kallis,Jacques Kallis,South Africa,1,51,45789,http://commons.wikimedia.org/wiki/Special:FilePath/Jacques%20Kallis%206.jpg
+jj-bumrah,JJ Bumrah,Jasprit Bumrah,India,0,33,625383,http://commons.wikimedia.org/wiki/Special:FilePath/Jasprit%20Bumrah%20in%20PMO%20New%20Delhi.jpg
+jj-roy,JJ Roy,Jason Roy,England,1,36,298438,http://commons.wikimedia.org/wiki/Special:FilePath/Jason%20Roy%20with%20the%20Sydney%20Sixers.jpg
+jj-van-der-wath,JJ van der Wath,Johan van der Wath,South Africa,1,48,47693,http://commons.wikimedia.org/wiki/Special:FilePath/VDWath.JPG
+jl-denly,JL Denly,Joe Denly,England,1,40,12454,http://commons.wikimedia.org/wiki/Special:FilePath/Joe%20Denly.jpg
+jl-pattinson,JL Pattinson,James Pattinson,Australia,1,36,272465,http://commons.wikimedia.org/wiki/Special:FilePath/James%20Pattinson%202010.jpg
+jm-bairstow,JM Bairstow,Jonny Bairstow,England,1,37,297433,http://commons.wikimedia.org/wiki/Special:FilePath/Jonny%20Bairstow.jpg
+jm-kemp,JM Kemp,Justin Kemp,South Africa,1,49,45797,
+jm-sharma,JM Sharma,Jitesh Sharma,India,0,33,721867,
+jo-holder,JO Holder,Jason Holder,Barbados,1,35,391485,http://commons.wikimedia.org/wiki/Special:FilePath/Jason%20Holder.jpg
+joginder-sharma,Joginder Sharma,Joginder Sharma,India,0,43,29976,
+jp-behrendorff,JP Behrendorff,Jason Behrendorff,Australia,1,36,272477,http://commons.wikimedia.org/wiki/Special:FilePath/Jason%20behrendorff.jpg
+jp-duminy,JP Duminy,JP Duminy,South Africa,1,42,44932,http://commons.wikimedia.org/wiki/Special:FilePath/JP%20DUMINY%20%2815681035036%29.jpg
+jp-faulkner,JP Faulkner,James Faulkner,Australia,1,36,270484,http://commons.wikimedia.org/wiki/Special:FilePath/James%20Faulkner.jpg
+jp-inglis,JP Inglis,Josh Inglis,Australia,1,31,662235,http://commons.wikimedia.org/wiki/Special:FilePath/Josh%20Inglis%20The%20Test%20clip.png
+jpr-scantlebury-searles,JPR Scantlebury-Searles,Javon Searles,Barbados,1,39,230554,
+jr-hazlewood,JR Hazlewood,Josh Hazlewood,Australia,1,35,288284,http://commons.wikimedia.org/wiki/Special:FilePath/RSA%20vs%20AUS%20Day%201%20-%20Josh%20Hazlewood-1%20%28cropped%29.jpg
+jr-hopes,JR Hopes,James Hopes,Australia,1,48,5702,http://commons.wikimedia.org/wiki/Special:FilePath/James%20Hopes.jpg
+jr-philippe,JR Philippe,Josh Philippe,Australia,1,29,1124282,http://commons.wikimedia.org/wiki/Special:FilePath/20261203%20Philippe%20%28cropped%29.jpg
+jw-hastings,JW Hastings,John Hastings,Australia,1,41,228622,
+k-goel,K Goel,Karan Goel,India,0,39,28997,
+k-gowtham,K Gowtham,Krishnappa Gowtham,India,0,38,424377,
+k-kartikeya,K Kartikeya,Kumar Kartikeya,India,0,28,1159843,
+k-khejroliya,K Khejroliya,Kulwant Khejroliya,India,0,34,1083033,
+k-rabada,K Rabada,K Rabada,South Africa,1,31,550215,http://commons.wikimedia.org/wiki/Special:FilePath/Rabada.jpg
+k-santokie,K Santokie,K Santokie,India,0,,314622,
+k-upadhyay,K Upadhyay,Krishnakant Upadhyay,India,0,40,431876,
+k-yadav,K Yadav,Kuldip Yadav,India,0,30,1206495,
+ka-jamieson,KA Jamieson,Kyle Jamieson,New Zealand,1,31,625960,http://commons.wikimedia.org/wiki/Special:FilePath/Kyle%20Jamieson%202015%20%28cropped%29.jpg
+ka-maharaj,KA Maharaj,Keshav Maharaj,South Africa,1,36,267724,http://commons.wikimedia.org/wiki/Special:FilePath/New%20face%206-%20Keshav%20Maharaj.jpg
+ka-pollard,KA Pollard,Kieron Pollard,Australia,1,39,230559,http://commons.wikimedia.org/wiki/Special:FilePath/Kieron%20pollard%20training.jpg
+kaj-roach,KAJ Roach,Kemar Roach,Barbados,1,38,230553,http://commons.wikimedia.org/wiki/Special:FilePath/Kemar%20Roach%20%28cropped%29.jpg
+kamran-akmal,Kamran Akmal,Kamran Akmal,Pakistan,1,44,41028,http://commons.wikimedia.org/wiki/Special:FilePath/Kamran%20akmal.jpg
+kamran-khan,Kamran Khan,Kamran Khan,India,0,35,391121,
+karanveer-singh,Karanveer Singh,Karanveer Singh,India,0,39,322535,
+karim-janat,Karim Janat,Karim Janat,Afghanistan,1,28,793467,
+kartik-sharma,Kartik Sharma,Kartik Sharma,India,0,20,1459392,
+kartik-tyagi,Kartik Tyagi,Kartik Tyagi,India,0,26,1122918,
+kb-arun-karthik,KB Arun Karthik,Arun Karthik,India,0,32,319745,
+kc-cariappa,KC Cariappa,KC Cariappa,India,0,32,777537,http://commons.wikimedia.org/wiki/Special:FilePath/K.%20C.%20Cariappa.jpg
+kc-sangakkara,KC Sangakkara,Kumar Sangakkara,Sri Lanka,1,49,50710,http://commons.wikimedia.org/wiki/Special:FilePath/Sangakkara%20%28portrait%29.jpg
+kd-karthik,KD Karthik,Dinesh Karthik,India,0,41,30045,http://commons.wikimedia.org/wiki/Special:FilePath/Dinesh%20Karthik%202.jpg
+kh-pandya,KH Pandya,Krunal Pandya,India,0,35,471342,http://commons.wikimedia.org/wiki/Special:FilePath/Krunal%20Pandya%20and%20Hardik%20Pandya%20%28cropped%29%201.jpg
+kj-abbott,KJ Abbott,Kyle Abbott,South Africa,1,39,297583,http://commons.wikimedia.org/wiki/Special:FilePath/KYLE%20ABBOTT%20%2815085178894%29.jpg
+kk-ahmed,KK Ahmed,Khaleel Ahmed,India,0,29,942645,http://commons.wikimedia.org/wiki/Special:FilePath/2%2029%20Khaleel%20mugshot.jpg
+kk-cooper,KK Cooper,Kevon Cooper,India,0,37,371814,
+kk-nair,KK Nair,Karun Nair,India,0,35,398439,http://commons.wikimedia.org/wiki/Special:FilePath/Karun%20nair%20With%20Rashid%20Zirak.jpg
+kl-nagarkoti,KL Nagarkoti,Kamlesh Nagarkoti,India,0,26,1070188,
+kl-rahul,KL Rahul,KL Rahul,India,0,34,422108,http://commons.wikimedia.org/wiki/Special:FilePath/LOKESH%20RAHUL-15573141953%20%28cropped%29.JPG
+km-asif,KM Asif,KM Asif,India,0,33,1083030,
+km-jadhav,KM Jadhav,Kedar Jadhav,India,0,41,290716,
+kma-paul,KMA Paul,Keemo Paul,Guyana,1,28,677081,
+kmdn-kulasekara,KMDN Kulasekara,Nuwan Kulasekara,Sri Lanka,1,44,49535,http://commons.wikimedia.org/wiki/Special:FilePath/Nuwan%20Kulasekara.jpg
+kp-appanna,KP Appanna,KP Appanna,India,0,37,269170,
+kp-pietersen,KP Pietersen,Kevin Pietersen,South Africa,1,46,19296,http://commons.wikimedia.org/wiki/Special:FilePath/Kevin%20Pietersen.jpg
+kr-mayers,KR Mayers,Kyle Mayers,Barbados,1,34,348056,http://commons.wikimedia.org/wiki/Special:FilePath/Kyle%20Mayers%20batting%20at%20Perth%20Stadium%2C%20First%20Test%20Australia%20versus%20West%20Indies%2C%202%20December%202022%2011.jpg
+kr-sen,KR Sen,Kuldeep Sen,India,0,30,1163695,
+krish-bhagat,Krish Bhagat,Krish Bhagat,India,0,,1454586,
+ks-bharat,KS Bharat,Srikar Bharat,India,0,33,529436,
+ks-rathore,KS Rathore,KS Rathore,India,0,,1339031,
+ks-sharma,KS Sharma,Karan Sharma,India,0,28,1246518,
+ks-williamson,KS Williamson,Kane Williamson,New Zealand,1,36,277906,http://commons.wikimedia.org/wiki/Special:FilePath/Kane%20Williamson%20in%202019.jpg
+kt-maphaka,KT Maphaka,Kwena Maphaka,South Africa,1,20,1294342,
+kuldeep-yadav,Kuldeep Yadav,Kuldeep Yadav,India,0,32,559235,http://commons.wikimedia.org/wiki/Special:FilePath/Kuldeep%20Yadav%20in%20PMO%20New%20Delhi.jpg
+kumar-kushagra,Kumar Kushagra,Kumar Kushagra,India,0,22,1207295,
+kv-sharma,KV Sharma,Karn Sharma,India,0,39,30288,http://commons.wikimedia.org/wiki/Special:FilePath/Karn%20Sharma%202015.jpg
+kw-richardson,KW Richardson,Kane Richardson,Australia,1,35,272262,http://commons.wikimedia.org/wiki/Special:FilePath/Kane%20Richardson%202.jpg
+l-ablish,L Ablish,Love Ablish,India,0,44,26236,
+l-balaji,L Balaji,Lakshmipathy Balaji,India,0,45,26829,
+l-ngidi,L Ngidi,Lungi Ngidi,South Africa,1,30,542023,http://commons.wikimedia.org/wiki/Special:FilePath/Lungi%20Ngidi.jpg
+l-ronchi,L Ronchi,Luke Ronchi,New Zealand,1,45,7502,http://commons.wikimedia.org/wiki/Special:FilePath/Luke%20Ronchi%202010.jpg
+l-wood,L Wood,Luke Wood,England,1,31,573170,http://commons.wikimedia.org/wiki/Special:FilePath/2%2016%20Luke%20Wood%20sequence%20%28cropped%29.jpg
+la-carseldine,LA Carseldine,Lee Carseldine,Australia,1,51,4541,http://commons.wikimedia.org/wiki/Special:FilePath/Lee%20Carseldine.jpg
+la-pomersbach,LA Pomersbach,Luke Pomersbach,Australia,1,42,232284,http://commons.wikimedia.org/wiki/Special:FilePath/Luke%20Pomersbach%202010.jpg
+lalit-yadav,Lalit Yadav,Lalit Yadav,India,0,29,930189,
+lb-williams,LB Williams,Lizaad Williams,South Africa,1,33,379887,
+le-plunkett,LE Plunkett,Liam Plunkett,England,1,41,19264,http://commons.wikimedia.org/wiki/Special:FilePath/Liam%20Plunkett%202017%20%28cropped%29.jpg
+lg-pretorius,LG Pretorius,LG Pretorius,India,0,,1385640,
+lh-ferguson,LH Ferguson,Lockie Ferguson,New Zealand,1,35,493773,http://commons.wikimedia.org/wiki/Special:FilePath/Lockie%20Ferguson.jpg
+li-meriwala,LI Meriwala,Lukman Meriwala,India,0,35,573930,
+liton-das,Liton Das,Litton Das,Bangladesh,1,32,536936,http://commons.wikimedia.org/wiki/Special:FilePath/Liton%20Das%20%283%29.jpg
+lj-wright,LJ Wright,Luke Wright,England,1,41,23460,http://commons.wikimedia.org/wiki/Special:FilePath/Luke%20Wright%20in%202008.JPG
+lmp-simmons,LMP Simmons,Lendl Simmons,India,0,41,53116,http://commons.wikimedia.org/wiki/Special:FilePath/Lendl%20Simmons.jpg
+lpc-silva,LPC Silva,Chamara Silva,Sri Lanka,1,47,50431,
+lr-shukla,LR Shukla,Laxmi Ratan Shukla,India,0,45,34019,
+lrpl-taylor,LRPL Taylor,Ross Taylor,New Zealand,1,42,38699,http://commons.wikimedia.org/wiki/Special:FilePath/Ross%20Taylor%20CNZM%20%28cropped%29.jpg
+ls-livingstone,LS Livingstone,Liam Livingstone,England,1,33,403902,
+m-ashwin,M Ashwin,Murugan Ashwin,India,0,36,528067,http://commons.wikimedia.org/wiki/Special:FilePath/M%20Ashwin.jpg
+m-de-lange,M de Lange,Marchant de Lange,South Africa,1,36,393279,http://commons.wikimedia.org/wiki/Special:FilePath/MARCHANT%20DE%20LANGE%20%2815706712732%29.jpg
+m-jansen,M Jansen,Marco Jansen,South Africa,1,26,696401,http://commons.wikimedia.org/wiki/Special:FilePath/RSA%20vs%20AUS%20Day%202%20-%20Marco%20Jansen.jpg
+m-kaif,M Kaif,Mohammad Kaif,India,0,46,29990,
+m-kartik,M Kartik,Murali Kartik,India,0,50,30049,http://commons.wikimedia.org/wiki/Special:FilePath/Murali%20kartik%20bowling.jpg
+m-klinger,M Klinger,Michael Klinger,Australia,1,46,6161,http://commons.wikimedia.org/wiki/Special:FilePath/Michael%20Klinger.jpg
+m-manhas,M Manhas,Mithun Manhas,India,0,47,31001,http://commons.wikimedia.org/wiki/Special:FilePath/Mithun%20manhas.jpg
+m-markande,M Markande,Mayank Markande,India,0,29,1081442,
+m-morkel,M Morkel,Morné Morkel,South Africa,1,42,46538,http://commons.wikimedia.org/wiki/Special:FilePath/Morne%20Morkel.jpg
+m-muralitharan,M Muralitharan,Muttiah Muralitharan,Sri Lanka,1,54,49636,http://commons.wikimedia.org/wiki/Special:FilePath/MuralitharanBust2004IMG.JPG
+m-ntini,M Ntini,Makhaya Ntini,South Africa,1,49,46592,http://commons.wikimedia.org/wiki/Special:FilePath/Makhaya%20Ntini%204.jpg
+m-pathirana,M Pathirana,Matheesha Pathirana,Sri Lanka,1,23,1194795,
+m-prasidh-krishna,M Prasidh Krishna,Prasidh Krishna,India,0,30,917159,http://commons.wikimedia.org/wiki/Special:FilePath/Prasidh%20Krishna.jpg
+m-rawat,M Rawat,Mahesh Rawat,India,0,41,33440,
+m-shahrukh-khan,M Shahrukh Khan,Shahrukh Khan,India,0,31,719719,http://commons.wikimedia.org/wiki/Special:FilePath/Shahrukh%20Khan.jpg
+m-siddharth,M Siddharth,M Siddharth,India,0,28,1151286,
+m-theekshana,M Theekshana,Mahesh Theekshana,India,0,26,1138316,
+m-tiwari,M Tiwari,Madhav Tiwari,India,0,23,1460385,
+m-vijay,M Vijay,Murali Vijay,India,0,42,237095,http://commons.wikimedia.org/wiki/Special:FilePath/Murali%20Vijay.jpg
+m-vohra,M Vohra,Manan Vohra,India,0,33,532856,http://commons.wikimedia.org/wiki/Special:FilePath/MananVohra%20Magic%20book%20of%20record.jpg
+ma-agarwal,MA Agarwal,Mayank Agarwal,India,0,35,398438,http://commons.wikimedia.org/wiki/Special:FilePath/Mayank%20agarwal%20%28cropped%29.jpg
+ma-khote,MA Khote,MA Khote,India,0,,30220,
+ma-starc,MA Starc,Mitchell Starc,Australia,1,36,311592,http://commons.wikimedia.org/wiki/Special:FilePath/RSA%20vs%20AUS%20Day%201%20-%20Mitchel%20Starch%20-2.jpg
+ma-wood,MA Wood,Mark Wood,England,1,36,351588,http://commons.wikimedia.org/wiki/Special:FilePath/Mark%20Wood%20cricketer.jpg
+mandeep-singh,Mandeep Singh,Mandeep Singh,India,0,34,398506,http://commons.wikimedia.org/wiki/Special:FilePath/Mandeep%20Singh%202019.jpg
+mashrafe-mortaza,Mashrafe Mortaza,Mashrafe Bin Mortaza,Bangladesh,1,43,56007,http://commons.wikimedia.org/wiki/Special:FilePath/Mashrafe%20Mortaza%20fielding%2C%2023%20January%2C%202009%2C%20Dhaka%20SBNS.jpg
+mayank-dagar,Mayank Dagar,Mayank Dagar,India,0,30,942367,
+mb-parmar,MB Parmar,Monish Parmar,India,0,38,240734,http://commons.wikimedia.org/wiki/Special:FilePath/Mohnishparmar.jpg
+mc-henriques,MC Henriques,Moisés Henriques,Australia,1,39,5961,http://commons.wikimedia.org/wiki/Special:FilePath/Moises%27%20Henriques%20NSW.jpg
+mc-juneja,MC Juneja,Manpreet Juneja,India,0,36,390480,
+md-choudhary,MD Choudhary,MD Choudhary,India,0,,1354217,
+md-mishra,MD Mishra,Mohnish Mishra,India,0,42,31028,
+md-shanaka,MD Shanaka,Dasun Shanaka,Sri Lanka,1,35,437316,
+mdkj-perera,MDKJ Perera,Kushal Janith Perera,Sri Lanka,1,36,300631,
+mek-hussey,MEK Hussey,Michael Hussey,Australia,1,51,5939,http://commons.wikimedia.org/wiki/Special:FilePath/Mike%20Hussey%203.jpg
+mf-maharoof,MF Maharoof,Farveez Maharoof,Sri Lanka,1,42,49638,
+mg-bracewell,MG Bracewell,Michael Bracewell,New Zealand,1,35,326968,
+mg-johnson,MG Johnson,Mitchell Johnson,Australia,1,45,6033,http://commons.wikimedia.org/wiki/Special:FilePath/Mitchell%20Johnson%20YM.jpg
+mg-neser,MG Neser,Michael Neser,India,0,36,376169,http://commons.wikimedia.org/wiki/Special:FilePath/4%2006%20Michael%20Neser.jpg
+misbah-ul-haq,Misbah-ul-Haq,Misbah-ul-Haq,Pakistan,1,52,41378,http://commons.wikimedia.org/wiki/Special:FilePath/Misbah-ul-Haq%20%28cropped%29.jpg
+mj-clarke,MJ Clarke,Michael Clarke,Australia,1,45,4578,http://commons.wikimedia.org/wiki/Special:FilePath/Pm%20cricket%20shots09%205995.jpg
+mj-guptill,MJ Guptill,Martin Guptill,New Zealand,1,40,226492,http://commons.wikimedia.org/wiki/Special:FilePath/Martin%20Guptill%20MNZM%20%28cropped%29.jpg
+mj-henry,MJ Henry,Matt Henry,New Zealand,1,35,506612,http://commons.wikimedia.org/wiki/Special:FilePath/Matt%20Henry%20%28second%20photo%29.jpg
+mj-lumb,MJ Lumb,Michael Lumb,South Africa,1,46,16406,http://commons.wikimedia.org/wiki/Special:FilePath/Michael%20Lumb%20cricketer.jpg
+mj-mcclenaghan,MJ McClenaghan,Mitchell McClenaghan,New Zealand,1,40,319439,
+mj-owen,MJ Owen,Mitchell Owen,Australia,1,25,1213979,
+mj-santner,MJ Santner,Mitchell Santner,New Zealand,1,34,502714,
+mj-suthar,MJ Suthar,Manav Suthar,India,0,24,1175426,
+mk-lomror,MK Lomror,Mahipal Lomror,India,0,27,853265,
+mk-pandey,MK Pandey,Manish Pandey,India,0,37,290630,http://commons.wikimedia.org/wiki/Special:FilePath/Manish%20Pandey%20%281%29.jpg
+mk-tiwary,MK Tiwary,Manoj Tiwary,India,0,41,35565,http://commons.wikimedia.org/wiki/Special:FilePath/Manoj%20Tiwary%202.jpg
+ml-hayden,ML Hayden,Matthew Hayden,Australia,1,55,5616,http://commons.wikimedia.org/wiki/Special:FilePath/Matthew%20Hayden%20Image.jpg
+mm-ali,MM Ali,Moeen Ali,England,1,39,8917,http://commons.wikimedia.org/wiki/Special:FilePath/2018.01.06.17.47.32-Moeen%20Ali%20%2838876905344%29%20%28cropped%29.jpg
+mm-patel,MM Patel,Munaf Patel,India,0,43,32965,http://commons.wikimedia.org/wiki/Special:FilePath/Munaf%20Patel%202.jpg
+mm-sharma,MM Sharma,Mohit Sharma,India,0,38,537119,
+mn-samuels,MN Samuels,Marlon Samuels,Australia,1,45,52983,http://commons.wikimedia.org/wiki/Special:FilePath/Chicago%20Tornadoes%20Marlon%20Samuels.jpg
+mn-van-wyk,MN van Wyk,Morné van Wyk,South Africa,1,47,47711,
+mohammad-ashraful,Mohammad Ashraful,Mohammad Ashraful,Bangladesh,1,42,55988,http://commons.wikimedia.org/wiki/Special:FilePath/Mohammad%20Ashraful%20%283%29.jpg
+mohammad-asif,Mohammad Asif,Mohammad Asif,Pakistan,1,43,41411,http://commons.wikimedia.org/wiki/Special:FilePath/Mohammad%20Asif.jpg
+mohammad-hafeez,Mohammad Hafeez,Mohammad Hafeez,Australia,1,46,41434,http://commons.wikimedia.org/wiki/Special:FilePath/Mohammad%20hafeez.jpg
+mohammad-nabi,Mohammad Nabi,Mohammad Nabi,Afghanistan,1,41,25913,http://commons.wikimedia.org/wiki/Special:FilePath/Mohammad%20Nabi-Australia.jpg
+mohammed-shami,Mohammed Shami,Mohammed Shami,India,0,36,481896,http://commons.wikimedia.org/wiki/Special:FilePath/Mohammed%20Shami%20%28Indian%20Cricket%20team%20training%20SCG%202015%29.jpg
+mohammed-siraj,Mohammed Siraj,Mohammed Siraj,India,0,32,940973,http://commons.wikimedia.org/wiki/Special:FilePath/Mohammad%20Siraj%20in%20PMO%20New%20Delhi.jpg
+mohit-rathee,Mohit Rathee,Mohit Rathee,India,0,,1349361,
+mohsin-khan,Mohsin Khan,Mohsin Khan,India,0,,1163483,
+monu-kumar,Monu Kumar,Monu Kumar,India,0,32,694209,
+mp-breetzke,MP Breetzke,Matthew Breetzke,South Africa,1,28,595267,
+mp-stoinis,MP Stoinis,Marcus Stoinis,Australia,1,37,325012,http://commons.wikimedia.org/wiki/Special:FilePath/2018.01.21.15.22.25-Stoinis%20%2839081521620%29.jpg
+mp-yadav,MP Yadav,Mayank Yadav,India,0,24,1292563,
+mr-marsh,MR Marsh,Mitchell Marsh,Australia,1,35,272450,http://commons.wikimedia.org/wiki/Special:FilePath/Mitchell%20Marsh.jpg
+ms-bhandage,MS Bhandage,Manoj Bhandage,India,0,28,1057399,
+ms-bisla,MS Bisla,Manvinder Bisla,India,0,41,27280,
+ms-dhoni,MS Dhoni,MS Dhoni,India,0,45,28081,http://commons.wikimedia.org/wiki/Special:FilePath/The%20President%2C%20Shri%20Ram%20Nath%20Kovind%20presenting%20the%20Padma%20Bhushan%20Award%20to%20Shri%20M.S.%20Dhoni%2C%20at%20the%20Civil%20Investiture%20Ceremony-II%2C%20at%20Rashtrapati%20Bhavan%2C%20in%20New%20Delhi%20on%20April%2002%2C%202018.jpg
+ms-gony,MS Gony,Manpreet Gony,India,0,42,317293,http://commons.wikimedia.org/wiki/Special:FilePath/Mpsgoni.jpg
+ms-wade,MS Wade,Matthew Wade,Australia,1,38,230193,http://commons.wikimedia.org/wiki/Special:FilePath/Matthew%20Wade.jpg
+mujeeb-ur-rahman,Mujeeb Ur Rahman,Mujeeb Ur Rahman,Afghanistan,1,25,974109,http://commons.wikimedia.org/wiki/Special:FilePath/Mujeeb%20Ur%20Rahman%20celebrating.jpg
+mukesh-choudhary,Mukesh Choudhary,Mukesh Choudhary,India,0,40,1125688,
+mukesh-kumar,Mukesh Kumar,Mukesh Kumar,India,0,33,926851,
+musheer-khan,Musheer Khan,Musheer Khan,India,0,21,1316430,
+mustafizur-rahman,Mustafizur Rahman,Mustafizur Rahman,Bangladesh,1,31,330902,http://commons.wikimedia.org/wiki/Special:FilePath/Mustafizur%20Rahman%20%284%29%20%28cropped%29.jpg
+mv-boucher,MV Boucher,Mark Boucher,South Africa,1,50,44111,http://commons.wikimedia.org/wiki/Special:FilePath/Markboucher.jpg
+mw-short,MW Short,Matthew Short,Australia,1,31,605575,
+n-burger,N Burger,Nandre Burger,South Africa,1,31,971349,
+n-jagadeesan,N Jagadeesan,Narayan Jagadeesan,India,0,30,1048813,
+n-pooran,N Pooran,Nicolas Pooran,India,0,31,604302,
+n-rana,N Rana,Nitish Rana,India,0,32,604527,
+n-saini,N Saini,Nitin Saini,India,0,38,274785,
+n-sindhu,N Sindhu,Nishant Sindhu,India,0,22,1292506,
+n-thushara,N Thushara,Nuwan Thushara,Sri Lanka,1,32,955235,
+n-wadhera,N Wadhera,Nehal Wadhera,India,0,26,1151273,
+na-saini,NA Saini,Navdeep Saini,India,0,34,700167,
+naman-dhir,Naman Dhir,Naman Dhir,India,0,26,1287032,
+navdeep-saini,Navdeep Saini,Navdeep Saini,India,0,34,700167,
+naveen-ul-haq,Naveen-ul-Haq,Naveen-ul-Haq,Afghanistan,1,27,793447,
+nb-singh,NB Singh,Nathu Singh,India,0,31,853259,
+nd-doshi,ND Doshi,Nayan Doshi,England,1,48,12440,
+niraj-patel,Niraj Patel,Niraj Patel,India,0,45,32240,
+nithish-kumar-reddy,Nithish Kumar Reddy,Nitish Kumar Reddy,India,0,23,1175496,http://commons.wikimedia.org/wiki/Special:FilePath/Nitish%20Kumar%20Reddy%20BGT%202024%20%28cropped%29%202.jpg
+nj-maddinson,NJ Maddinson,Nic Maddinson,Australia,1,34,333780,http://commons.wikimedia.org/wiki/Special:FilePath/Nic%20Maddinson.jpg
+nj-rimmington,NJ Rimmington,Nathan Rimmington,Australia,1,44,7443,
+nl-mccullum,NL McCullum,Nathan McCullum,New Zealand,1,46,37749,
+nltc-perera,NLTC Perera,Thisara Perera,Sri Lanka,1,37,233514,http://commons.wikimedia.org/wiki/Special:FilePath/Thisara%20Perera%20getting%20ready%20to%20bowl.JPG
+nm-coulter-nile,NM Coulter-Nile,Nathan Coulter-Nile,Australia,1,39,261354,
+noor-ahmad,Noor Ahmad,Noor Ahmad,Afghanistan,1,21,1182529,
+ns-naik,NS Naik,Nikhil Naik,India,0,32,554700,
+nt-ellis,NT Ellis,Nathan Ellis,India,0,32,826915,
+nv-ojha,NV Ojha,Naman Ojha,India,0,43,32102,http://commons.wikimedia.org/wiki/Special:FilePath/NAMAN%20OJHA%20%2816192960225%29.jpg
+o-thomas,O Thomas,Oshane Thomas,Jamaica,1,29,914567,
+oa-shah,OA Shah,Owais Shah,England,1,48,20123,
+oc-mccoy,OC McCoy,Obed McCoy,India,0,29,906783,
+of-smith,OF Smith,Odean Smith,Jamaica,1,30,820691,
+p-amarnath,P Amarnath,Palani Amarnath,India,0,44,290629,
+p-awana,P Awana,Parvinder Awana,India,0,40,323131,
+p-chopra,P Chopra,Prashant Chopra,India,0,34,500135,
+p-dogra,P Dogra,Paras Dogra,India,0,42,28160,
+p-dubey,P Dubey,Praveen Dubey,India,0,33,777515,
+p-kumar,P Kumar,Praveen Kumar,India,0,46,30732,http://commons.wikimedia.org/wiki/Special:FilePath/Praveen%20Kumar.jpg
+p-negi,P Negi,Pawan Negi,India,0,33,530773,
+p-nissanka,P Nissanka,Pathum Nissanka,Sri Lanka,1,28,1028655,
+p-parameswaran,P Parameswaran,Prasanth Parameswaran,India,0,41,279562,
+p-prasanth,P Prasanth,Padmanabhan Prasanth,India,0,41,32211,
+p-ray-barman,P Ray Barman,Prayas Ray Barman,India,0,24,1159712,
+p-sahu,P Sahu,Pardeep Sahu,India,0,41,34155,
+p-simran-singh,P Simran Singh,Simran Singh,India,0,26,1161024,
+p-suyal,P Suyal,Pawan Suyal,India,0,37,431213,
+pa-patel,PA Patel,Parthiv Patel,India,0,41,32242,http://commons.wikimedia.org/wiki/Special:FilePath/ParthivPatel.jpg
+pa-reddy,PA Reddy,Akshath Reddy,India,0,35,376109,
+pankaj-singh,Pankaj Singh,Pankaj Singh,India,0,41,32973,
+parvez-rasool,Parvez Rasool,Parvez Rasool,India,0,37,378496,http://commons.wikimedia.org/wiki/Special:FilePath/PR%2020231223%20195458.jpg
+pbb-rajapaksa,PBB Rajapaksa,Bhanuka Rajapaksa,Sri Lanka,1,35,342619,
+pc-valthaty,PC Valthaty,Paul Valthaty,India,0,43,35630,
+pd-collingwood,PD Collingwood,Paul Collingwood,England,1,50,10772,http://commons.wikimedia.org/wiki/Special:FilePath/Paul%20Collingwood.jpg
+pd-salt,PD Salt,Philip Salt,England,1,30,669365,http://commons.wikimedia.org/wiki/Special:FilePath/2%2002%20Phil%20Salt.jpg
+ph-solanki,PH Solanki,Prashant Solanki,India,0,26,1252337,
+phkd-mendis,PHKD Mendis,Kamindu Mendis,Sri Lanka,1,28,784373,
+pj-cummins,PJ Cummins,Pat Cummins,Australia,1,33,489889,http://commons.wikimedia.org/wiki/Special:FilePath/Pat%20Cummins%20fielding%20Ashes%202021%20%28cropped%29.jpg
+pj-sangwan,PJ Sangwan,Pradeep Sangwan,India,0,36,279545,
+pk-garg,PK Garg,Priyam Garg,India,0,26,1070180,
+pm-sarvesh-kumar,PM Sarvesh Kumar,Sarvesh Kumar,India,0,37,327127,
+pn-mankad,PN Mankad,Prerak Mankad,India,0,32,956871,
+pp-chawla,PP Chawla,Piyush Chawla,India,0,37,32966,http://commons.wikimedia.org/wiki/Special:FilePath/Piyush%20Chawla.jpg
+pp-hinge,PP Hinge,Praful Hinge,India,0,24,1216167,
+pp-ojha,PP Ojha,Pragyan Ojha,India,0,40,32130,http://commons.wikimedia.org/wiki/Special:FilePath/Pragyan%20Ojha.jpg
+pp-shaw,PP Shaw,Prithvi Shaw,India,0,27,1070168,http://commons.wikimedia.org/wiki/Special:FilePath/Prithvi%20shaw.png
+pr-shah,PR Shah,Pinal Shah,India,0,39,34282,
+pr-veer,PR Veer,Prashant Veer,India,0,21,1403197,
+prince-yadav,Prince Yadav,Prince Yadav,India,0,25,1350768,
+priyansh-arya,Priyansh Arya,Priyansh Arya,India,0,,1175456,
+psp-handscomb,PSP Handscomb,Peter Handscomb,Australia,1,35,334337,http://commons.wikimedia.org/wiki/Special:FilePath/Peter%20Handscomb.jpg
+pv-tambe,PV Tambe,Pravin Tambe,India,0,55,587152,
+pvd-chameera,PVD Chameera,Dushmantha Chameera,Sri Lanka,1,34,552152,
+pvsn-raju,PVSN Raju,Satyanarayana Raju,India,0,27,1392201,
+pwa-mulder,PWA Mulder,Wiaan Mulder,South Africa,1,28,698189,http://commons.wikimedia.org/wiki/Special:FilePath/RSA%20vs%20AUS%20Day%202-38.jpg
+pwh-de-silva,PWH de Silva,Wanindu Hasaranga,Sri Lanka,1,29,784379,http://commons.wikimedia.org/wiki/Special:FilePath/Waniya.jpg
+q-de-kock,Q de Kock,Quinton de Kock,South Africa,1,33,379143,http://commons.wikimedia.org/wiki/Special:FilePath/QUINTON%20DE%20KOCK%20%2815085160584%29.jpg
+r-ashwin,R Ashwin,Ravichandran Ashwin,India,0,40,26421,http://commons.wikimedia.org/wiki/Special:FilePath/Ravi%20Ashwin.jpg
+r-bhatia,R Bhatia,Rajat Bhatia,India,0,47,26907,
+r-bishnoi,R Bishnoi,Rajesh Bishnoi,India,0,39,236766,
+r-dhawan,R Dhawan,Rishi Dhawan,India,0,36,290727,
+r-dravid,R Dravid,Rahul Dravid,India,0,53,28114,http://commons.wikimedia.org/wiki/Special:FilePath/Rahul%20Dravid%20in%20PMO%20New%20Delhi.jpg
+r-goyal,R Goyal,Raghav Goyal,India,0,25,1350770,
+r-mclaren,R McLaren,Ryan McLaren,South Africa,1,43,46393,http://commons.wikimedia.org/wiki/Special:FilePath/RYAN%20MCLAREN%20%2815519878577%29.jpg
+r-minz,R Minz,Robin Minz,India,0,24,1350762,
+r-ninan,R Ninan,Ryan Ninan,India,0,41,353669,http://commons.wikimedia.org/wiki/Special:FilePath/Ryan%20Ninan.jpg
+r-parag,R Parag,Riyan Parag,India,0,25,1079434,
+r-powell,R Powell,Rovman Powell,Jamaica,1,33,820351,
+r-rampaul,R Rampaul,Ravi Rampaul,India,0,42,52912,http://commons.wikimedia.org/wiki/Special:FilePath/Ravi%20Rampaul.jpg
+r-ravindra,R Ravindra,Rachin Ravindra,New Zealand,1,27,959767,http://commons.wikimedia.org/wiki/Special:FilePath/Rachin%20Ravindra.jpg
+r-sai-kishore,R Sai Kishore,Ravisrinivasan Sai Kishore,India,0,30,1048739,http://commons.wikimedia.org/wiki/Special:FilePath/Sai%20Kishore.jpg
+r-sanjay-yadav,R Sanjay Yadav,Sanjay Yadav,India,0,31,1048841,
+r-sathish,R Sathish,Rajagopal Sathish,India,0,45,33870,
+r-sharma,R Sharma,Rahul Sharma,India,0,40,272994,
+r-shepherd,R Shepherd,Romario Shepherd,Guyana,1,32,677077,
+r-shukla,R Shukla,Rahul Shukla,India,0,36,390547,
+r-smaran,R Smaran,R Smaran,India,0,,1327722,
+r-tewatia,R Tewatia,Rahul Tewatia,India,0,33,423838,
+r-vinay-kumar,R Vinay Kumar,Vinay Kumar,India,0,42,35731,http://commons.wikimedia.org/wiki/Special:FilePath/Vinay%20Kumar%20%28cricketer%29.jpg
+ra-bawa,RA Bawa,Raj Angad Bawa,India,0,24,1292502,
+ra-jadeja,RA Jadeja,Ravindra Jadeja,India,0,38,234675,http://commons.wikimedia.org/wiki/Special:FilePath/Ravindrasinh%20Jadeja%20during%20BGT%20in%20Ahemdabad.jpg
+ra-shaikh,RA Shaikh,RA Shaikh,India,0,,279460,
+ra-tripathi,RA Tripathi,Rahul Tripathi,India,0,35,446763,
+raghu-sharma,Raghu Sharma,Raghu Sharma,India,0,33,1122621,
+rahmanullah-gurbaz,Rahmanullah Gurbaz,Rahmanullah Gurbaz,Afghanistan,1,25,974087,
+ramandeep-singh,Ramandeep Singh,Ramandeep Singh,India,0,29,1079470,
+rashid-khan,Rashid Khan,Rashid Khan,Afghanistan,1,28,793463,http://commons.wikimedia.org/wiki/Special:FilePath/Rashid%20Khan.jpg
+rasikh-salam,Rasikh Salam,Rasikh Salam,India,0,25,1161489,http://commons.wikimedia.org/wiki/Special:FilePath/IG%2020231222%20080959.jpg
+ravi-bishnoi,Ravi Bishnoi,Ravi Bishnoi,India,0,26,1175441,
+ravi-singh,Ravi Singh,Ravi Singh,India,0,,1461577,
+rd-chahar,RD Chahar,Rahul Chahar,India,0,27,1064812,
+rd-gaikwad,RD Gaikwad,Ruturaj Gaikwad,India,0,29,1060380,http://commons.wikimedia.org/wiki/Special:FilePath/Ruturaj%20Gaikwad.jpeg
+rd-rickelton,RD Rickelton,Ryan Rickelton,South Africa,1,30,605661,http://commons.wikimedia.org/wiki/Special:FilePath/2%2040%20Ryan%20Rickleton.jpg
+re-levi,RE Levi,Richard Levi,South Africa,1,38,46148,http://commons.wikimedia.org/wiki/Special:FilePath/Richard%20levi.jpg
+re-van-der-merwe,RE van der Merwe,Roelof van der Merwe,South Africa,1,41,47850,http://commons.wikimedia.org/wiki/Special:FilePath/Roelof%20van%20der%20Merwe.jpg
+rg-more,RG More,Ronit More,India,0,34,424219,
+rg-sharma,RG Sharma,Rohit Sharma,India,0,39,34102,http://commons.wikimedia.org/wiki/Special:FilePath/Rohit%20Sharma%20in%20PMO%20New%20Delhi.jpg
+rj-gleeson,RJ Gleeson,Richard Gleeson,England,1,39,473191,http://commons.wikimedia.org/wiki/Special:FilePath/Richard%20Gleeson.jpg
+rj-harris,RJ Harris,Ryan Harris,Australia,1,47,5779,http://commons.wikimedia.org/wiki/Special:FilePath/Ryan%20Harris%202014.jpg
+rj-peterson,RJ Peterson,Robin Peterson,South Africa,1,47,46750,http://commons.wikimedia.org/wiki/Special:FilePath/Robin%20Peterson.jpg
+rj-quiney,RJ Quiney,Rob Quiney,New Zealand,1,44,211854,http://commons.wikimedia.org/wiki/Special:FilePath/Rob%20Quiney.jpg
+rjw-topley,RJW Topley,Reece Topley,England,1,32,461632,http://commons.wikimedia.org/wiki/Special:FilePath/Reece%20Topley.png
+rk-bhui,RK Bhui,Ricky Bhui,India,0,30,642531,
+rk-singh,RK Singh,Rinku Singh,India,0,29,723105,
+rm-patidar,RM Patidar,Rajat Patidar,India,0,33,823703,
+rn-ten-doeschate,RN ten Doeschate,Ryan ten Doeschate,South Africa,1,46,47660,http://commons.wikimedia.org/wiki/Special:FilePath/Ryan%20ten%20doeschate.jpg
+rp-meredith,RP Meredith,Riley Meredith,Australia,1,30,961713,
+rp-singh,RP Singh,R. P. Singh,India,0,41,35280,
+rr-bhatkal,RR Bhatkal,Rajoo Bhatkal,India,0,41,27150,
+rr-bose,RR Bose,Ranadeb Bose,India,0,47,27572,
+rr-pant,RR Pant,Rishabh Pant,India,0,29,931581,http://commons.wikimedia.org/wiki/Special:FilePath/Rishabh%20Pant.jpg
+rr-powar,RR Powar,Ramesh Powar,India,0,48,32391,
+rr-raje,RR Raje,Rohan Raje,India,0,40,290713,
+rr-rossouw,RR Rossouw,Rilee Rossouw,South Africa,1,37,318845,http://commons.wikimedia.org/wiki/Special:FilePath/RILEE%20ROSSOUW%20%2815706681502%29.jpg
+rr-sarwan,RR Sarwan,Ramnaresh Sarwan,India,0,46,52969,http://commons.wikimedia.org/wiki/Special:FilePath/Ramnaresh%20Sarwan.jpg
+rs-bopara,RS Bopara,Ravi Bopara,England,1,41,10582,http://commons.wikimedia.org/wiki/Special:FilePath/Ravinder%20Bopara.jpg
+rs-gavaskar,RS Gavaskar,Rohan Gavaskar,India,0,50,28792,http://commons.wikimedia.org/wiki/Special:FilePath/Rohan%20Gavaskar.jpg
+rs-ghosh,RS Ghosh,RS Ghosh,India,0,,1339053,
+rs-hangargekar,RS Hangargekar,Rajvardhan Hangargekar,India,0,24,1175429,
+rs-sodhi,RS Sodhi,Reetinder Singh Sodhi,India,0,46,34078,
+rt-ponting,RT Ponting,Ricky Ponting,Australia,1,51,7133,http://commons.wikimedia.org/wiki/Special:FilePath/Ricky%20Ponting%20YM.jpg
+rv-gomez,RV Gomez,Raiphi Gomez,India,0,41,28846,
+rv-patel,RV Patel,Ripal Patel,India,0,31,1201520,
+rv-uthappa,RV Uthappa,Robin Uthappa,India,0,42,35582,http://commons.wikimedia.org/wiki/Special:FilePath/Robin%20Uthappa%202.jpg
+rw-price,RW Price,Ray Price,Zimbabwe,1,50,55698,
+s-anirudha,S Anirudha,Anirudha Srikkanth,India,0,39,26798,
+s-aravind,S Aravind,Sreenath Aravind,India,0,42,290632,http://commons.wikimedia.org/wiki/Special:FilePath/Arvind%20S%20Sreenath.jpg
+s-arora,S Arora,S Arora,India,0,,1175439,
+s-badree,S Badree,Samuel Badree,India,0,45,51433,
+s-badrinath,S Badrinath,Subramaniam Badrinath,India,0,46,26806,http://commons.wikimedia.org/wiki/Special:FilePath/Subramaniam%20Badrinath.JPG
+s-chanderpaul,S Chanderpaul,Shivnarine Chanderpaul,Guyana,1,52,51469,http://commons.wikimedia.org/wiki/Special:FilePath/BrianLaraUkexpatCropped.jpg
+s-dhawan,S Dhawan,Shikhar Dhawan,India,0,41,28235,http://commons.wikimedia.org/wiki/Special:FilePath/Shikhar%20Dhawan%20January%202016%20%28cropped%29.jpg
+s-dube,S Dube,Shivam Dube,India,0,33,714451,http://commons.wikimedia.org/wiki/Special:FilePath/Shivam%20Dube%20in%20PMO%20New%20Delhi.jpg
+s-gopal,S Gopal,Shreyas Gopal,India,0,33,344580,http://commons.wikimedia.org/wiki/Special:FilePath/Rajasthan%20Royals%20player%20Shreyas%20Gopal%20in%20a%20post-match%20presentation%20during%202019%20Indian%20Premier%20League.png
+s-joseph,S Joseph,Shamar Joseph,India,0,27,1356971,
+s-kaul,S Kaul,Siddarth Kaul,India,0,36,326017,
+s-kaushik,S Kaushik,Shivil Kaushik,India,0,36,917213,
+s-ladda,S Ladda,Sarabjit Ladda,India,0,40,317292,
+s-lamichhane,S Lamichhane,Sandeep Lamichhane,Nepal,1,26,960361,http://commons.wikimedia.org/wiki/Special:FilePath/Sandeep%20Lamichhane%20in%202018.png
+s-midhun,S Midhun,Sudhesan Midhun,India,0,32,1131619,
+s-nadeem,S Nadeem,Shahbaz Nadeem,India,0,37,31872,
+s-narwal,S Narwal,Sumit Narwal,India,0,44,32084,
+s-rana,S Rana,S Rana,India,0,,1345201,
+s-randiv,S Randiv,Suraj Randiv,Sri Lanka,1,41,50438,http://commons.wikimedia.org/wiki/Special:FilePath/Suraj%20Randiv.jpg
+s-sandeep-warrier,S Sandeep Warrier,Sandeep Warrier,India,0,35,592735,
+s-sohal,S Sohal,Sunny Sohal,India,0,39,228943,
+s-sreesanth,S Sreesanth,S. Sreesanth,India,0,43,34274,http://commons.wikimedia.org/wiki/Special:FilePath/Sreesanth%201.jpg
+s-sriram,S Sriram,Sridharan Sriram,India,0,50,34118,
+s-tyagi,S Tyagi,Sudeep Tyagi,India,0,39,317784,
+s-vidyut,S Vidyut,Vidyut Sivaramakrishnan,India,0,45,35619,
+sa-abbott,SA Abbott,Sean Abbott,Australia,1,34,398666,http://commons.wikimedia.org/wiki/Special:FilePath/Sean%20Abbott.jpg
+sa-asnodkar,SA Asnodkar,Swapnil Asnodkar,India,0,42,26782,http://commons.wikimedia.org/wiki/Special:FilePath/Swapnil%20Asnodkar%202009.jpg
+sa-yadav,SA Yadav,Suryakumar Yadav,India,0,36,446507,http://commons.wikimedia.org/wiki/Special:FilePath/Suryakumar%20Yadav%20%281%29.jpg
+sachin-baby,Sachin Baby,Sachin Baby,India,0,37,432783,http://commons.wikimedia.org/wiki/Special:FilePath/Sachin%20baby.jpg
+sakib-hussain,Sakib Hussain,Sakib Hussain,India,0,22,1340422,
+salil-arora,Salil Arora,Salil Arora,India,0,24,1199281,
+salman-butt,Salman Butt,Salman Butt,Pakistan,1,42,42683,http://commons.wikimedia.org/wiki/Special:FilePath/Salman%20Butt%20%282019%29%201.jpg
+sameer-rizvi,Sameer Rizvi,Sameer Rizvi,India,0,23,1175489,http://commons.wikimedia.org/wiki/Special:FilePath/Sameer%20rizvi%20With%20Rashid%20Zirak.jpg
+sandeep-sharma,Sandeep Sharma,Sandeep Sharma,India,0,33,438362,
+sanvir-singh,Sanvir Singh,Sanvir Singh,India,0,30,1132219,http://commons.wikimedia.org/wiki/Special:FilePath/Sanvir%20Singh.jpg
+saurav-chauhan,Saurav Chauhan,Saurav Chauhan,India,0,26,1287369,
+sb-bangar,SB Bangar,Sanjay Bangar,India,0,54,27225,http://commons.wikimedia.org/wiki/Special:FilePath/Sanjay%20Bangar%20%28Indian%20Cricket%20team%20training%20SCG%202015%29.jpg
+sb-dubey,SB Dubey,Shubham Dubey,India,0,32,1252585,
+sb-jakati,SB Jakati,Shadab Jakati,India,0,46,29655,http://commons.wikimedia.org/wiki/Special:FilePath/Shadab%20Jakati%20in%202016%20%2801%29.jpg
+sb-joshi,SB Joshi,Sunil Joshi,India,0,56,29725,http://commons.wikimedia.org/wiki/Special:FilePath/Sunil%20Joshi%20in%202013.jpg
+sb-styris,SB Styris,Scott Styris,New Zealand,1,51,38407,http://commons.wikimedia.org/wiki/Special:FilePath/Scott%20Styris%2011.jpg
+sb-wagh,SB Wagh,Shrikant Wagh,India,0,38,279552,
+sc-ganguly,SC Ganguly,Sourav Ganguly,India,0,54,28779,http://commons.wikimedia.org/wiki/Special:FilePath/Sourav%20Ganguly%20closeup.jpg
+sc-kuggeleijn,SC Kuggeleijn,Scott Kuggeleijn,New Zealand,1,34,539548,
+sd-chitnis,SD Chitnis,Siddharth Chitnis,India,0,39,337916,
+sd-hope,SD Hope,Shai Hope,India,0,33,581379,http://commons.wikimedia.org/wiki/Special:FilePath/Shai%20Hope.jpg
+sd-lad,SD Lad,Siddhesh Lad,India,0,34,422342,http://commons.wikimedia.org/wiki/Special:FilePath/Siddhesh%20Lad.jpg
+se-bond,SE Bond,Shane Edward Bond,New Zealand,1,51,36326,http://commons.wikimedia.org/wiki/Special:FilePath/Shane%20Bond%2C%20Dunedin%2C%20NZ%2C%202009%202.jpg
+se-marsh,SE Marsh,Shaun Marsh,Australia,1,43,6683,http://commons.wikimedia.org/wiki/Special:FilePath/Shaun%20Marsh.jpg
+se-rutherford,SE Rutherford,Sherfane Rutherford,Guyana,1,28,914541,
+sediqullah-atal,Sediqullah Atal,Sediqullah Atal,Afghanistan,1,25,1161050,
+sh-johnson,SH Johnson,Spencer Johnson,Australia,1,30,1123718,
+shahbaz-ahmed,Shahbaz Ahmed,Sahabaz Ahmed,India,0,32,1159711,
+shahid-afridi,Shahid Afridi,Shahid Afridi,Pakistan,1,46,42639,http://commons.wikimedia.org/wiki/Special:FilePath/Shahid%20Afridi%20in%202017.jpg
+shakib-al-hasan,Shakib Al Hasan,Shakib Al Hasan,Bangladesh,1,39,56143,http://commons.wikimedia.org/wiki/Special:FilePath/Shakib%20Al%20Hasan%20%284%29%20%28cropped%29.jpg
+shashank-singh,Shashank Singh,Shashank Singh,India,0,35,377534,
+shivam-mavi,Shivam Mavi,Shivam Mavi,India,0,28,1079848,
+shivam-sharma,Shivam Sharma,Shivam Sharma,India,0,33,717201,
+shivam-singh,Shivam Singh,Shivam Singh,India,0,,1380113,
+shivang-kumar,Shivang Kumar,Shivang Kumar,India,0,,1512089,
+shoaib-ahmed,Shoaib Ahmed,Shoaib Ahmed,India,0,39,317709,
+shoaib-akhtar,Shoaib Akhtar,Shoaib Akhtar,Pakistan,1,51,42655,http://commons.wikimedia.org/wiki/Special:FilePath/Shoaib%20Akhtar%20cropped.jpg
+shoaib-malik,Shoaib Malik,Shoaib Malik,Pakistan,1,44,42657,http://commons.wikimedia.org/wiki/Special:FilePath/Shoaib%20Malik%20answering%20RAPID%20FIRE%20questions%20%28PCB%29%2001.jpg
+shubman-gill,Shubman Gill,Shubman Gill,India,0,27,1070173,http://commons.wikimedia.org/wiki/Special:FilePath/Shubman%20Gill%202023%20%28cropped%29.jpg
+sikandar-raza,Sikandar Raza,Sikandar Raza,Zimbabwe,1,40,299572,http://commons.wikimedia.org/wiki/Special:FilePath/Sikandar%20Raza%202022.jpg
+simarjeet-singh,Simarjeet Singh,Simarjeet Singh,India,0,28,1159722,
+sj-srivastava,SJ Srivastava,Shalabh Srivastava,India,0,45,34245,
+sk-raina,SK Raina,Suresh Raina,India,0,40,33335,http://commons.wikimedia.org/wiki/Special:FilePath/Suresh%20Raina1.jpg
+sk-rasheed,SK Rasheed,Shaik Rasheed,India,0,22,1292497,
+sk-trivedi,SK Trivedi,Siddharth Trivedi,India,0,44,35353,
+sk-warne,SK Warne,Shane Warne,Australia,1,57,8166,http://commons.wikimedia.org/wiki/Special:FilePath/Shane%20Warne%20February%202015.jpg
+sl-malinga,SL Malinga,Lasith Malinga,Sri Lanka,1,43,49758,http://commons.wikimedia.org/wiki/Special:FilePath/Lasith%20Malinga%20tossing%20a%20cricket%20ball%20at%20practice.jpg
+sm-boland,SM Boland,Scott Boland,Australia,1,37,446548,http://commons.wikimedia.org/wiki/Special:FilePath/Scott%20boland%20fielder%20%28cropped%29.jpg
+sm-curran,SM Curran,Sam Curran,England,1,28,662973,http://commons.wikimedia.org/wiki/Special:FilePath/The%20Prime%20Minister%20welcomes%20the%20World%20Cup%20winning%20cricketers%20%2852764650104%29%20-%20Sam%20Curran%20%28cropped%29.jpg
+sm-harwood,SM Harwood,Shane Harwood,Australia,1,52,5605,
+sm-katich,SM Katich,Simon Katich,Australia,1,51,6128,http://commons.wikimedia.org/wiki/Special:FilePath/Katich2.jpg
+sm-pollock,SM Pollock,Shaun Pollock,South Africa,1,53,46774,http://commons.wikimedia.org/wiki/Special:FilePath/Shaun%20Pollock.JPG
+smsm-senanayake,SMSM Senanayake,Sachithra Senanayake,Australia,1,41,273439,
+sn-khan,SN Khan,Sarfaraz Khan,India,0,29,642525,
+sn-thakur,SN Thakur,Shardul Thakur,India,0,35,475281,
+so-hetmyer,SO Hetmyer,Shimron Hetmyer,India,0,29,670025,http://commons.wikimedia.org/wiki/Special:FilePath/Shimron%20Hetmyer.jpg
+sohail-tanvir,Sohail Tanvir,Sohail Tanvir,Australia,1,42,43265,http://commons.wikimedia.org/wiki/Special:FilePath/Sohail%20Tanvir%20with%20a%20native%20eagle%20in%20the%20UAE.jpg
+sp-fleming,SP Fleming,Stephen Fleming,New Zealand,1,53,37000,http://commons.wikimedia.org/wiki/Special:FilePath/Stephen%20Fleming%20captain.jpg
+sp-goswami,SP Goswami,Shreevats Goswami,India,0,37,302579,
+sp-jackson,SP Jackson,Sheldon Jackson,India,0,40,237696,
+sp-narine,SP Narine,Sunil Narine,Australia,1,37,230558,http://commons.wikimedia.org/wiki/Special:FilePath/Sunil%20Narine.jpg
+spd-smith,SPD Smith,Steve Smith,Australia,1,37,267192,http://commons.wikimedia.org/wiki/Special:FilePath/STEVE%20SMITH%20%2811705303043%29.jpg
+sr-dubey,SR Dubey,Saurabh Dubey,India,0,28,1206492,
+sr-tendulkar,SR Tendulkar,SR Tendulkar,India,0,53,35320,http://commons.wikimedia.org/wiki/Special:FilePath/Sachin%20at%20Castrol%20Golden%20Spanner%20Awards%20%28crop%29.jpg
+sr-watson,SR Watson,Shane Watson,Australia,1,45,8180,http://commons.wikimedia.org/wiki/Special:FilePath/Shane%20Watson.jpg
+ss-agarwal,SS Agarwal,Shubham Agarwal,India,0,33,1079668,
+ss-cottrell,SS Cottrell,Sheldon Cottrell,Jamaica,1,37,495551,
+ss-iyer,SS Iyer,Shreyas Iyer,India,0,32,642519,http://commons.wikimedia.org/wiki/Special:FilePath/Shreyas%20Iyer%202021.jpg
+ss-mishra,SS Mishra,Sushant Mishra,India,0,25,1175457,
+ss-mundhe,SS Mundhe,Shrikant Mundhe,India,0,38,279862,
+ss-prabhudessai,SS Prabhudessai,Suyash Prabhudessai,India,0,29,1083851,http://commons.wikimedia.org/wiki/Special:FilePath/Suyash%20Prabhudessai.jpg
+ss-sarkar,SS Sarkar,Sourav Sarkar,India,0,41,34402,
+ss-shaikh,SS Shaikh,Shoaib Shaikh,India,0,39,377437,
+ss-tiwary,SS Tiwary,Saurabh Tiwary,India,0,36,35390,http://commons.wikimedia.org/wiki/Special:FilePath/India%20Vs%20New%20zealand%20One%20day%20International%2C%2010%20December%202010%20%286160465490%29.jpg
+ssb-magala,SSB Magala,Sisanda Magala,South Africa,1,35,379776,
+st-jayasuriya,ST Jayasuriya,Sanath Jayasuriya,Sri Lanka,1,57,49209,http://commons.wikimedia.org/wiki/Special:FilePath/Sanath%20jayasuriya%20portrait.jpg
+str-binny,STR Binny,Stuart Binny,India,0,42,27223,http://commons.wikimedia.org/wiki/Special:FilePath/Stuart%20Binny%20%282019%29.jpg
+su-parakh,SU Parakh,SU Parakh,India,0,,1451028,
+sumit-kumar,Sumit Kumar,Sumit Kumar,India,0,31,1159734,
+sunny-gupta,Sunny Gupta,Sunny Gupta,India,0,38,271315,
+sunny-singh,Sunny Singh,Sunny Singh,India,0,39,35282,
+suryansh-shedge,Suryansh Shedge,Suryansh Shedge,India,0,23,1339698,
+suyash-sharma,Suyash Sharma,Suyash Sharma,India,0,23,1350792,http://commons.wikimedia.org/wiki/Special:FilePath/Suyash%20Sharma.png
+sv-samson,SV Samson,Sanju Samson,India,0,32,425943,http://commons.wikimedia.org/wiki/Special:FilePath/Sanju%20Samson%20in%20PMO%20New%20Delhi.jpg
+sw-billings,SW Billings,Sam Billings,England,1,35,297628,http://commons.wikimedia.org/wiki/Special:FilePath/Sam%20Billings%20Kent%20V%20Surrey%202015%20at%20Kia%20Oval%20Cricket%20Ground%20%2827190750944%29.jpg
+sw-tait,SW Tait,Shaun Tait,New Zealand,1,43,8076,http://commons.wikimedia.org/wiki/Special:FilePath/Shaun%20Tait%203.jpg
+swapnil-singh,Swapnil Singh,Swapnil Singh,India,0,35,232292,
+sz-mulani,SZ Mulani,Shams Mulani,India,0,29,1131607,
+t-banton,T Banton,Tom Banton,England,1,28,877051,
+t-dahiya,T Dahiya,T Dahiya,India,0,,1460372,
+t-henderson,T Henderson,Tyron Henderson,South Africa,1,52,45434,
+t-kohler-cadmore,T Kohler-Cadmore,Tom Kohler-Cadmore,England,1,32,470633,http://commons.wikimedia.org/wiki/Special:FilePath/Tom%20Kohler-Cadmore.jpg
+t-kohli,T Kohli,Taruwar Kohli,India,0,37,331855,
+t-natarajan,T Natarajan,Thangarasu Natarajan,India,0,35,802575,http://commons.wikimedia.org/wiki/Special:FilePath/T%20Natarajan.jpg
+t-shamsi,T Shamsi,Tabraiz Shamsi,South Africa,1,36,379145,
+t-stubbs,T Stubbs,Tristan Stubbs,India,0,26,595978,
+t-taibu,T Taibu,Tatenda Taibu,Namibia,1,43,55805,
+t-thushara,T Thushara,Thilan Thushara,Sri Lanka,1,45,49677,
+t-vijay,T Vijay,Tripurana Vijay,India,0,25,1292527,
+ta-boult,TA Boult,Trent Boult,New Zealand,1,37,277912,http://commons.wikimedia.org/wiki/Special:FilePath/Trent%20Boult.jpg
+tanush-kotian,Tanush Kotian,Tanush Kotian,India,0,28,1125960,
+td-paine,TD Paine,Tim Paine,Australia,1,42,7252,http://commons.wikimedia.org/wiki/Special:FilePath/Tim%20Paine.jpg
+tejas-baroka,Tejas Baroka,Tejas Baroka,India,0,30,1082859,
+tg-southee,TG Southee,Tim Southee,New Zealand,1,38,232364,http://commons.wikimedia.org/wiki/Special:FilePath/Tim%20Southee.jpg
+th-david,TH David,Tim David,Australia,1,30,892749,
+tilak-varma,Tilak Varma,Tilak Varma,India,0,24,1170265,http://commons.wikimedia.org/wiki/Special:FilePath/Tilak%20Varma%20in%20March%202026.png
+tk-curran,TK Curran,Tom Curran,South Africa,1,31,550235,http://commons.wikimedia.org/wiki/Special:FilePath/Tom%20Curran%20cricketer.jpg
+tl-seifert,TL Seifert,Tim Seifert,New Zealand,1,32,625964,
+tl-suman,TL Suman,Tirumalasetti Suman,India,0,42,34281,
+tm-dilshan,TM Dilshan,Tillakaratne Dilshan,Sri Lanka,1,50,48472,http://commons.wikimedia.org/wiki/Special:FilePath/Tillakaratne%20Dilshan%20portrait.jpg
+tm-head,TM Head,Travis Head,Australia,1,32,530011,http://commons.wikimedia.org/wiki/Special:FilePath/Travis%20Head%20bowling%20at%20Perth%20Stadium%2C%20First%20Test%20Australia%20versus%20West%20Indies%2C%202%20December%202022%2003%20%28cropped%29.jpg
+tm-srivastava,TM Srivastava,Tanmay Srivastava,India,0,37,35401,
+tp-sudhindra,TP Sudhindra,TP Sudhindra,India,0,42,34139,http://commons.wikimedia.org/wiki/Special:FilePath/T%20Sudhindra.jpg
+tr-birt,TR Birt,Travis Birt,New Zealand,1,45,4292,http://commons.wikimedia.org/wiki/Special:FilePath/Tasmanian%20Cricketer%20Travis%20Birt%20-%20NSW%20v%20Tasmania%2C%20Hurstville%20Oval.%20Saturday%2029%20November%202008..jpg
+ts-mills,TS Mills,Tymal Mills,England,1,34,459257,http://commons.wikimedia.org/wiki/Special:FilePath/Tom%20Craddock%20%28left%29%20and%20Tymal%20Mills%20%28right%29%20%28cropped%29.jpg
+tu-deshpande,TU Deshpande,Tushar Deshpande,India,0,31,822553,http://commons.wikimedia.org/wiki/Special:FilePath/Tushar%20Deshpande.jpg
+u-kaul,U Kaul,Uday Kaul,India,0,39,30235,
+ua-birla,UA Birla,Udit Birla,India,0,37,262533,
+ubt-chand,UBT Chand,Unmukt Chand,India,0,33,446499,http://commons.wikimedia.org/wiki/Special:FilePath/Unmukt%20Chand.jpg
+umar-gul,Umar Gul,Umar Gul,Australia,1,44,43524,http://commons.wikimedia.org/wiki/Special:FilePath/Umer%20Gul.jpg
+umran-malik,Umran Malik,Umran Malik,India,0,27,1246528,http://commons.wikimedia.org/wiki/Special:FilePath/Umran%20Malik%20in%20GGM.jpg
+urvil-patel,Urvil Patel,Urvil Patel,India,0,28,1131570,
+ut-khawaja,UT Khawaja,Usman Khawaja,Australia,1,39,215155,http://commons.wikimedia.org/wiki/Special:FilePath/USMAN%20KHAWAJA%20%286631350471%29.jpg
+ut-yadav,UT Yadav,Umesh Yadav,India,0,39,376116,http://commons.wikimedia.org/wiki/Special:FilePath/Umesh%20Yadav.jpg
+v-kaverappa,V Kaverappa,Vidwath Kaverappa,India,0,27,1155262,
+v-kohli,V Kohli,Virat Kohli,India,0,38,253802,http://commons.wikimedia.org/wiki/Special:FilePath/Virat%20Kohli%20during%20the%20India%20vs%20Aus%204th%20Test%20match%20at%20Narendra%20Modi%20Stadium%20on%2009%20March%202023.jpg
+v-nigam,V Nigam,V Nigam,India,0,,1449074,
+v-pratap-singh,V Pratap Singh,Veer Pratap Singh,India,0,34,528967,
+v-puthur,V Puthur,Vignesh Puthur,India,0,25,1460388,
+v-sehwag,V Sehwag,Virender Sehwag,India,0,48,35263,http://commons.wikimedia.org/wiki/Special:FilePath/Virender%20Sehwag%20in%202008.jpg
+v-shankar,V Shankar,Vijay Shankar,India,0,35,477021,http://commons.wikimedia.org/wiki/Special:FilePath/Vijay%20Shankar%203.jpg
+v-suryavanshi,V Suryavanshi,Vaibhav Suryavanshi,India,0,15,1408688,http://commons.wikimedia.org/wiki/Special:FilePath/Vaibhav%20Suryavanshi%20meets%20PM%20Modi.jpg
+v-viyaskanth,V Viyaskanth,Vijayakanth Viyaskanth,India,0,25,1153149,
+vg-arora,VG Arora,Vaibhav Arora,India,0,29,1209292,
+vh-zol,VH Zol,Vijay Zol,India,0,32,554699,
+vijaykumar-vyshak,Vijaykumar Vyshak,Vyshak Vijay Kumar,India,0,29,777815,
+virat-singh,Virat Singh,Virat Singh,India,0,29,720465,
+vishnu-vinod,Vishnu Vinod,Vishnu Vinod,India,0,33,732293,
+vivrant-sharma,Vivrant Sharma,Vivrant Sharma,India,0,27,1252370,
+vr-aaron,VR Aaron,Varun Aaron,India,0,37,360911,http://commons.wikimedia.org/wiki/Special:FilePath/Varun%20Aaron.jpg
+vr-iyer,VR Iyer,Venkatesh Iyer,India,0,36,851403,http://commons.wikimedia.org/wiki/Special:FilePath/Venkatesh%20Iyer.png
+vrv-singh,VRV Singh,V. R. V. Singh,India,0,42,35281,
+vs-malik,VS Malik,Vikramjeet Malik,India,0,43,31738,
+vs-yeligati,VS Yeligati,VS Yeligati,India,0,,307448,
+vvs-laxman,VVS Laxman,VVS Laxman,India,0,52,30750,http://commons.wikimedia.org/wiki/Special:FilePath/VVS%20Laxman99.jpg
+vy-mahesh,VY Mahesh,Yo Mahesh,India,0,38,31732,
+w-jaffer,W Jaffer,Wasim Jaffer,India,0,48,29646,http://commons.wikimedia.org/wiki/Special:FilePath/Waseem%20Jaffer.jpg
+w-o-rourke,W O'Rourke,William O’Rourke,India,0,25,1211825,http://commons.wikimedia.org/wiki/Special:FilePath/2%2014%20Will%20O%27Rourke%20mugshot.jpg
+wa-mota,WA Mota,Wilkin Mota,India,0,45,31041,
+washington-sundar,Washington Sundar,Washington Sundar,India,0,27,719715,http://commons.wikimedia.org/wiki/Special:FilePath/Washington%20Sundar.jpg
+wd-parnell,WD Parnell,Wayne Parnell,South Africa,1,37,265564,http://commons.wikimedia.org/wiki/Special:FilePath/Wayne%20Parnell.jpg
+wg-jacks,WG Jacks,Will Jacks,England,1,28,897549,
+wp-saha,WP Saha,Wriddhiman Saha,India,0,42,279810,http://commons.wikimedia.org/wiki/Special:FilePath/Wriddhiman%20Saha.jpg
+wpujc-vaas,WPUJC Vaas,Chaminda Vaas,Sri Lanka,1,52,50804,http://commons.wikimedia.org/wiki/Special:FilePath/Chaminda%20Vaas.jpg
+x-thalaivan-sargunam,X Thalaivan Sargunam,Thalaivan Sargunam,India,0,41,319744,http://commons.wikimedia.org/wiki/Special:FilePath/Casual%20look%20of%20Thalaivan%202014-02-10%2000-07.jpg
+xc-bartlett,XC Bartlett,Xavier Bartlett,Australia,1,27,1050545,
+y-gnaneswara-rao,Y Gnaneswara Rao,Gnaneshwara Rao,India,0,42,28830,
+y-nagar,Y Nagar,Yogesh Nagar,India,0,36,317786,
+y-prithvi-raj,Y Prithvi Raj,Prithvi Raj,India,0,28,1121579,
+y-venugopal-rao,Y Venugopal Rao,Yalaka Venugopal Rao,India,0,44,35805,
+ya-abdulla,YA Abdulla,Yusuf Abdulla,South Africa,1,43,224367,
+yash-dayal,Yash Dayal,Yash Dayal,India,0,29,1159720,
+yash-raj-punja,Yash Raj Punja,Yash Raj Punja,India,0,,1515186,
+yash-thakur,Yash Thakur,Yash Thakur,India,0,27,1070196,
+yashpal-singh,Yashpal Singh,Yashpal Singh,India,0,45,36130,
+ybk-jaiswal,YBK Jaiswal,Yashasvi Jaiswal,India,0,24,1151278,http://commons.wikimedia.org/wiki/Special:FilePath/Yashasvi%20Jaiswal%20in%20PMO%20New%20Delhi.jpg
+yk-pathan,YK Pathan,Yusuf Pathan,India,0,44,32498,http://commons.wikimedia.org/wiki/Special:FilePath/Yusuf%20Pathan.jpg
+younis-khan,Younis Khan,Younus Khan,Australia,1,49,43652,http://commons.wikimedia.org/wiki/Special:FilePath/Younus%20Khan%202010.jpg
+ys-chahal,YS Chahal,Yuzvendra Chahal,India,0,36,430246,http://commons.wikimedia.org/wiki/Special:FilePath/Yuzvendra%20Chahal%20in%20PMO%20New%20Delhi.jpg
+yudhvir-singh,Yudhvir Singh,Yudhvir Singh,India,0,29,1206052,
+yuvraj-singh,Yuvraj Singh,Yuvraj Singh,India,0,45,36084,http://commons.wikimedia.org/wiki/Special:FilePath/YuvrajSingh01.jpg
+yv-dhull,YV Dhull,Yash Dhull,India,0,24,1292498,
+yv-takawale,YV Takawale,Yogesh Takawale,India,0,42,35357,
+z-khan,Z Khan,Zaheer Khan,India,0,48,30102,http://commons.wikimedia.org/wiki/Special:FilePath/Shri%20Zaheer%20Khan%20%28Cricket%29%2C%20in%202011%20%28cropped%29.jpg
+zeeshan-ansari,Zeeshan Ansari,Zeeshan Ansari,India,0,26,942371,

@@ -1,0 +1,120 @@
+/* ==========================================================================
+   AURORA STADIUM — Dual Gradient Design Tokens (Light & Dark Themes)
+   ========================================================================== */
+
+:root {
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --in-oklab: ;
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   LIGHT GRADIENT THEME (Pearl White, Lavender & Soft Pink)
+   -------------------------------------------------------------------------- */
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --surface-canvas: #f5f0ff;
+  --surface-solid: #ffffff;
+  --surface-elevated: #faf7ff;
+  --surface-inset: #f2ebff;
+  --surface-hover: #eae0ff;
+
+  --gradient-canvas:
+    radial-gradient(ellipse 75% 45% at 10% 0%, rgba(124, 58, 237, 0.12), transparent 65%),
+    radial-gradient(ellipse 65% 40% at 92% 6%, rgba(227, 72, 136, 0.13), transparent 62%),
+    radial-gradient(ellipse 55% 45% at 50% 100%, rgba(14, 165, 233, 0.08), transparent 70%),
+    linear-gradient(155deg, #ffffff 0%, #f5f0ff 52%, #fff0f6 100%);
+  --gradient-panel: linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, rgba(247, 241, 255, 0.95) 100%);
+  --gradient-card: linear-gradient(160deg, #ffffff 0%, #f6f0ff 58%, #fff1f7 100%);
+  --gradient-sidebar: linear-gradient(180deg, #ffffff 0%, #f6f0ff 60%, #fff2f8 100%);
+  --gradient-header: linear-gradient(90deg, rgba(255, 255, 255, 0.92), rgba(245, 240, 255, 0.92), rgba(255, 240, 246, 0.92));
+
+  --brand-primary: #7c3aed;
+  --brand-primary-hover: #6d28d9;
+  --brand-primary-soft: #6d28d9;
+  --brand-accent: #e34888;
+  --brand-accent-soft: #be185d;
+  --brand-cyan: #0ea5e9;
+  --brand-cyan-text: #0369a1;
+  --brand-gold: #f5b942;
+  --brand-gold-text: #925800;
+  --brand-success: #059669;
+  --brand-danger: #e11d48;
+
+  --text-primary: #35205f;
+  --text-secondary: #533885;
+  --text-muted: #6b5696;
+  --text-on-primary: #ffffff;
+  --text-on-accent: #ffffff;
+
+  --border-hairline: rgba(124, 58, 237, 0.15);
+  --border-accent: rgba(124, 58, 237, 0.36);
+  --border-cyan: rgba(14, 165, 233, 0.38);
+
+  --shadow-panel: 0 10px 28px -12px rgba(124, 58, 237, 0.14), 0 4px 12px -4px rgba(227, 72, 136, 0.08);
+  --shadow-card: 0 14px 34px -14px rgba(124, 58, 237, 0.18), 0 6px 16px -6px rgba(227, 72, 136, 0.10);
+
+  --table-header-bg: #efe7ff;
+  --row-hover-bg: rgba(124, 58, 237, 0.06);
+  --chart-grid: rgba(124, 58, 237, 0.12);
+}
+
+/* --------------------------------------------------------------------------
+   DARK GRADIENT THEME (Midnight Violet & Deep Indigo)
+   -------------------------------------------------------------------------- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --surface-canvas: #080817;
+  --surface-solid: #0f0e24;
+  --surface-elevated: #171433;
+  --surface-inset: #0a091c;
+  --surface-hover: #1f1b44;
+
+  --gradient-canvas:
+    radial-gradient(ellipse 75% 42% at 12% 0%, rgba(168, 85, 247, 0.16), transparent 68%),
+    radial-gradient(ellipse 62% 38% at 88% 4%, rgba(0, 212, 255, 0.10), transparent 65%),
+    linear-gradient(155deg, #080817 0%, #100d28 54%, #171433 100%);
+  --gradient-panel: linear-gradient(155deg, rgba(15, 14, 36, 0.96) 0%, rgba(23, 20, 51, 0.94) 100%);
+  --gradient-card: linear-gradient(160deg, #171433 0%, #12102b 58%, #1d153b 100%);
+  --gradient-sidebar: linear-gradient(180deg, #0c0b20 0%, #110f2b 60%, #171433 100%);
+  --gradient-header: linear-gradient(90deg, rgba(8, 8, 23, 0.92), rgba(16, 13, 40, 0.92), rgba(23, 20, 51, 0.92));
+
+  --brand-primary: #a855f7;
+  --brand-primary-hover: #9333ea;
+  --brand-primary-soft: #c084fc;
+  --brand-accent: #ec4899;
+  --brand-accent-soft: #f472b6;
+  --brand-cyan: #00d4ff;
+  --brand-cyan-text: #00d4ff;
+  --brand-gold: #ffb547;
+  --brand-gold-text: #ffb547;
+  --brand-success: #00e5a8;
+  --brand-danger: #fb7185;
+
+  --text-primary: #f5f3ff;
+  --text-secondary: #c4b5fd;
+  --text-muted: #9892b8;
+  --text-on-primary: #f5f3ff;
+  --text-on-accent: #f5f3ff;
+
+  --border-hairline: rgba(245, 243, 255, 0.10);
+  --border-accent: rgba(168, 85, 247, 0.36);
+  --border-cyan: rgba(0, 212, 255, 0.36);
+
+  --shadow-panel: 0 12px 28px -12px rgba(4, 4, 15, 0.72);
+  --shadow-card: 0 18px 36px -14px rgba(4, 4, 15, 0.80);
+
+  --table-header-bg: #171433;
+  --row-hover-bg: rgba(168, 85, 247, 0.12);
+  --chart-grid: rgba(196, 181, 253, 0.12);
+}
