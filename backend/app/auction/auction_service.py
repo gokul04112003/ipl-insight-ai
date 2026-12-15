@@ -280,6 +280,7 @@ class AuctionService:
             last_seen_at=now_iso,
         )
         self.db.add(room)
+        self.db.flush()
         self.db.add(host_participant)
         self.db.commit()
 
