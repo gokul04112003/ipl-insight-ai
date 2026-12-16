@@ -29,7 +29,7 @@ export default function Comparison() {
   const [playerBId, setPlayerBId] = useState(searchParams.get('b') || '');
 
   const { data: listData, loading: loadingList, error: listError } = useAsyncData(
-    () => playerService.listPlayers({ limit: 300, sort_by: 'impact_score' }),
+    () => playerService.listPlayers({ limit: 2000, sort_by: 'impact_score' }),
     []
   );
 
@@ -107,7 +107,7 @@ export default function Comparison() {
             >
               {players.map((p) => (
                 <option key={p.player_id} value={p.player_id}>
-                  {p.name} ({p.role} · {p.current_team || 'IPL'})
+                  {p.full_name || p.name} ({p.role} · {p.current_team || 'IPL'})
                 </option>
               ))}
             </select>
@@ -126,7 +126,7 @@ export default function Comparison() {
             >
               {players.map((p) => (
                 <option key={p.player_id} value={p.player_id}>
-                  {p.name} ({p.role} · {p.current_team || 'IPL'})
+                  {p.full_name || p.name} ({p.role} · {p.current_team || 'IPL'})
                 </option>
               ))}
             </select>

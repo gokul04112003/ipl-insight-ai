@@ -108,10 +108,33 @@ def test_register_missing_player_and_team_intelligence_summary():
         trade_list = client.get("/api/v1/trades?team=CSK&tx_type=Trade").json()
         assert any(tx["player_id"] == pid for tx in trade_list["transactions"])
 
+        # Verify Franchise Fit prediction works even for newly registered 0-season player
+        pred_resp = client.post(
+            "/api/v1/predictions/predict",
+            json={"player_id": pid, "venue_profile": "balanced", "season": "2025"},
+        )
+        assert pred_resp.status_code == 200
+        assert pred_resp.json()["best_team"]
+
         # Cleanup created test rows from local test DB
         from app.database.connection import session_scope
-        from app.models.db_models import PlayerModel, PlayerTransactionModel
+        from app.models.db_models import (
+            AiPlayerRankingModel,
+            PlayerModel,
+            PlayerRoleModel,
+            PlayerStatisticsModel,
+            PlayerStatusModel,
+            PlayerTransactionModel,
+            PredictionHistoryModel,
+            SquadSnapshotModel,
+        )
 
         with session_scope() as db:
+            db.query(PredictionHistoryModel).filter(PredictionHistoryModel.player_id == pid).delete()
+            db.query(AiPlayerRankingModel).filter(AiPlayerRankingModel.player_id == pid).delete()
+            db.query(PlayerStatisticsModel).filter(PlayerStatisticsModel.player_id == pid).delete()
+            db.query(PlayerStatusModel).filter(PlayerStatusModel.player_id == pid).delete()
+            db.query(PlayerRoleModel).filter(PlayerRoleModel.player_id == pid).delete()
+            db.query(SquadSnapshotModel).filter(SquadSnapshotModel.player_id == pid).delete()
             db.query(PlayerTransactionModel).filter(PlayerTransactionModel.id == tx_id).delete()
             db.query(PlayerModel).filter(PlayerModel.player_id == pid).delete()

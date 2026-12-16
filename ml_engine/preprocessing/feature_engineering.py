@@ -136,24 +136,51 @@ def extract_player_inference_features(
     player_seasons_df: pd.DataFrame,
 ) -> pd.DataFrame:
     """Extracts the exact inference feature vector for a single player from their verified history."""
-    hist = player_seasons_df.sort_values("season")
-    matches = max(1, int(player_career_row["matches"]))
-    runs = float(player_career_row["runs"])
-    wkts = float(player_career_row["wickets"])
-    role = str(player_career_row["role"])
+    if player_seasons_df is None or player_seasons_df.empty:
+        hist = pd.DataFrame()
+    elif "season" in player_seasons_df.columns:
+        hist = player_seasons_df.sort_values("season")
+    else:
+        hist = player_seasons_df.copy()
+    matches = max(1, int(player_career_row["matches"] or 0))
+    runs = float(player_career_row["runs"] or 0.0)
+    wkts = float(player_career_row["wickets"] or 0.0)
+    role = str(player_career_row["role"] or "All-Rounder")
 
-    death_bf = float(hist["death_bat_balls"].sum()) if not hist.empty else 0.0
-    death_runs = float(hist["death_runs"].sum()) if not hist.empty else 0.0
-    death_sr = (death_runs / death_bf * 100.0) if death_bf > 5 else float(player_career_row["strike_rate"])
+    death_bf = (
+        float(hist["death_bat_balls"].sum())
+        if not hist.empty and "death_bat_balls" in hist.columns
+        else 0.0
+    )
+    death_runs = (
+        float(hist["death_runs"].sum())
+        if not hist.empty and "death_runs" in hist.columns
+        else 0.0
+    )
+    death_sr = (death_runs / death_bf * 100.0) if death_bf > 5 else float(player_career_row["strike_rate"] or 0.0)
 
-    death_bb = float(hist["death_bowl_balls"].sum()) if not hist.empty else 0.0
-    death_rc = float(hist["death_runs_conc"].sum()) if not hist.empty else 0.0
-    econ = float(player_career_row["economy"]) if float(player_career_row["balls_bowled"]) > 0 else 9.0
+    death_bb = (
+        float(hist["death_bowl_balls"].sum())
+        if not hist.empty and "death_bowl_balls" in hist.columns
+        else 0.0
+    )
+    death_rc = (
+        float(hist["death_runs_conc"].sum())
+        if not hist.empty and "death_runs_conc" in hist.columns
+        else 0.0
+    )
+    econ = float(player_career_row["economy"] or 0.0) if float(player_career_row["balls_bowled"] or 0.0) > 0 else 9.0
     death_econ = (death_rc / death_bb * 6.0) if death_bb > 6 else econ
+
+    prior_matches_avg = (
+        float(hist["matches"].mean())
+        if not hist.empty and "matches" in hist.columns
+        else float(matches)
+    )
 
     row = {
         "prior_seasons_count": max(1, len(hist)),
-        "prior_matches_avg": float(hist["matches"].mean()) if not hist.empty else float(matches),
+        "prior_matches_avg": prior_matches_avg,
         "prior_runs_per_match": runs / matches,
         "prior_strike_rate": float(player_career_row["strike_rate"]),
         "prior_batting_avg": min(float(player_career_row["batting_average"]), 85.0),

@@ -330,10 +330,9 @@ export default function TradesPanel({ teamFilter = 'ALL', onTradeApplied }) {
                 <input
                   id="missing-player-name"
                   type="text"
-                  value={missingName || playerSearch}
+                  value={missingName}
                   onChange={(e) => setMissingName(e.target.value)}
-                  placeholder="e.g. Jack Edwards"
-                  required
+                  placeholder={playerSearch.trim() || 'e.g. Jack Edwards'}
                   className="stadium-input mt-1 w-full rounded-lg px-3 py-2 text-xs"
                 />
               </div>

@@ -39,7 +39,7 @@ def list_players(
     role: Optional[str] = Query(default=None),
     team: Optional[str] = Query(default=None),
     sort_by: str = Query(default="impact_score"),
-    limit: int = Query(default=24, ge=1, le=1000),
+    limit: int = Query(default=24, ge=1, le=2500),
     offset: int = Query(default=0, ge=0),
     db: Session = Depends(get_db),
 ):

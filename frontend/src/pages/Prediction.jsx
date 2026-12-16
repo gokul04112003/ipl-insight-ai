@@ -18,8 +18,8 @@ export default function Prediction() {
   const initialPlayer = searchParams.get('player') || '';
   const { refreshDataStatus } = useAppContext();
 
-  const { data: playersData, loading: loadingPlayers, error: playersError } = useAsyncData(
-    () => playerService.listPlayers({ limit: 350, sort_by: 'impact_score' }),
+  const { data: playersData, loading: loadingPlayers, error: playersError, refetch: refetchPlayers } = useAsyncData(
+    () => playerService.listPlayers({ limit: 2000, sort_by: 'impact_score' }),
     []
   );
 
@@ -76,6 +76,7 @@ export default function Prediction() {
           players={players}
           initialPlayerId={initialPlayer}
           onSubmit={runPrediction}
+          onPlayerAdded={refetchPlayers}
           loading={predicting}
         />
       )}

@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Crosshair, Search } from 'lucide-react';
+import { Crosshair, Search, UserPlus } from 'lucide-react';
+import { tradeService } from '../../services/tradeService';
+import { FRANCHISE_META } from '../../theme/auroraTheme';
 
 const VENUE_CONDITIONS = [
   { value: 'balanced', label: 'Balanced Surface (All Venues)' },
@@ -12,6 +14,7 @@ export default function PredictionForm({
   players = [],
   initialPlayerId = '',
   onSubmit,
+  onPlayerAdded,
   loading = false,
 }) {
   const [searchText, setSearchText] = useState('');
@@ -20,32 +23,83 @@ export default function PredictionForm({
   const [targetRole, setTargetRole] = useState('AUTO');
   const [seasonContext, setSeasonContext] = useState('2025');
 
+  const [showAddMissing, setShowAddMissing] = useState(false);
+  const [newName, setNewName] = useState('');
+  const [newRole, setNewRole] = useState('All-Rounder');
+  const [newNationality, setNewNationality] = useState('India');
+  const [newTeam, setNewTeam] = useState('FREE_AGENT');
+  const [addingPlayer, setAddingPlayer] = useState(false);
+  const [addError, setAddError] = useState('');
+  const [addSuccess, setAddSuccess] = useState('');
+
   useEffect(() => {
     if (initialPlayerId) {
       setSelectedId(initialPlayerId);
       const found = players.find((p) => p.player_id === initialPlayerId);
-      if (found) setSearchText(found.name);
+      if (found) setSearchText(found.full_name || found.name);
     }
   }, [initialPlayerId, players]);
 
   const filteredPlayers = useMemo(() => {
     const q = searchText.trim().toLowerCase();
-    if (!q) return players.slice(0, 60);
+    if (!q) return players.slice(0, 100);
     return players
-      .filter(
-        (p) =>
-          p.name.toLowerCase().includes(q) ||
-          (p.current_team && p.current_team.toLowerCase().includes(q)) ||
-          (p.role && p.role.toLowerCase().includes(q))
-      )
-      .slice(0, 60);
+      .filter((p) => {
+        const shortName = (p.name || '').toLowerCase();
+        const fullName = (p.full_name || '').toLowerCase();
+        const team = (p.current_team || '').toLowerCase();
+        const role = (p.role || '').toLowerCase();
+        return (
+          fullName.includes(q) ||
+          shortName.includes(q) ||
+          team.includes(q) ||
+          role.includes(q)
+        );
+      })
+      .slice(0, 100);
   }, [players, searchText]);
 
   useEffect(() => {
-    if (!selectedId && filteredPlayers.length > 0) {
+    if (filteredPlayers.length === 0) {
+      if (selectedId) setSelectedId('');
+      return;
+    }
+    if (!selectedId || !filteredPlayers.some((p) => p.player_id === selectedId)) {
       setSelectedId(filteredPlayers[0].player_id);
     }
   }, [filteredPlayers, selectedId]);
+
+  const handleAddMissingPlayer = async () => {
+    const clean = (newName || searchText).trim();
+    if (clean.length < 2) {
+      setAddError('Enter a player name (at least 2 characters).');
+      return;
+    }
+    setAddingPlayer(true);
+    setAddError('');
+    setAddSuccess('');
+    try {
+      const res = await tradeService.registerMissingPlayer({
+        name: clean,
+        role: newRole,
+        nationality: newNationality,
+        team_code: newTeam,
+        transaction_type: newTeam === 'FREE_AGENT' ? 'Release' : 'Retained',
+        source: 'Franchise Fit Custom Player Registry',
+      });
+      const added = res.player;
+      setAddSuccess(`${res.created ? 'Added' : 'Updated'} ${added.full_name} in player pool.`);
+      setSearchText(added.full_name);
+      setNewName('');
+      setShowAddMissing(false);
+      if (onPlayerAdded) await onPlayerAdded();
+      setSelectedId(added.player_id);
+    } catch (err) {
+      setAddError(err.message || 'Could not add player');
+    } finally {
+      setAddingPlayer(false);
+    }
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -69,9 +123,22 @@ export default function PredictionForm({
           <h2 id="prediction-form-title" className="font-display text-lg font-bold text-[var(--text-primary)]">
             Player Selection &amp; Match Context
           </h2>
-          <p className="text-xs text-[var(--text-muted)]">
-            Runs XGBoost + Random Forest inference against verified franchise squad snapshots
-          </p>
+          <div className="flex flex-wrap items-center gap-2">
+            <p className="text-xs text-[var(--text-muted)]">
+              Runs XGBoost + Random Forest inference against verified franchise squad snapshots
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                if (!newName && searchText.trim()) setNewName(searchText.trim());
+                setShowAddMissing((prev) => !prev);
+              }}
+              className="ml-auto inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-cyan)] bg-[var(--surface-solid)] px-3 py-1.5 text-xs font-semibold text-[var(--brand-cyan-text)] hover:bg-[var(--surface-inset)]"
+            >
+              <UserPlus className="h-3.5 w-3.5" aria-hidden="true" />
+              {showAddMissing ? 'Hide Add Player' : '+ Add Missing Player'}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -112,7 +179,7 @@ export default function PredictionForm({
             ) : (
               filteredPlayers.map((p) => (
                 <option key={p.player_id} value={p.player_id}>
-                  {p.name} ({p.role} · {p.current_team || 'IPL'})
+                  {p.full_name || p.name} ({p.role} · {p.current_team || 'IPL'})
                 </option>
               ))
             )}
@@ -181,6 +248,97 @@ export default function PredictionForm({
           </button>
         </div>
       </div>
+
+      {addError && (
+        <p className="mt-3 text-xs font-medium text-[var(--brand-danger)]">{addError}</p>
+      )}
+      {addSuccess && (
+        <p className="mt-3 text-xs font-medium text-[var(--brand-success)]">{addSuccess}</p>
+      )}
+
+      {(showAddMissing || (searchText.trim().length >= 2 && filteredPlayers.length === 0)) && (
+        <div className="stadium-inset mt-4 rounded-xl border border-[var(--border-cyan)]/45 p-4">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--brand-cyan-text)]">
+              <UserPlus className="h-4 w-4" aria-hidden="true" />
+              Add Custom / Missing Player to Pool
+            </span>
+            {filteredPlayers.length === 0 && searchText.trim().length >= 2 && (
+              <span className="text-[11px] text-[var(--text-muted)]">
+                &ldquo;{searchText.trim()}&rdquo; not in pool yet — add below
+              </span>
+            )}
+          </div>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-12">
+            <div className="md:col-span-4">
+              <label htmlFor="fit-add-name" className="block text-[11px] font-medium text-[var(--text-secondary)]">
+                Player Name
+              </label>
+              <input
+                id="fit-add-name"
+                type="text"
+                value={newName}
+                onChange={(e) => setNewName(e.target.value)}
+                placeholder={searchText.trim() || 'Enter player name...'}
+                className="stadium-input mt-1 w-full rounded-lg px-3 py-2 text-xs"
+              />
+            </div>
+            <div className="md:col-span-2">
+              <label htmlFor="fit-add-role" className="block text-[11px] font-medium text-[var(--text-secondary)]">
+                Role
+              </label>
+              <select
+                id="fit-add-role"
+                value={newRole}
+                onChange={(e) => setNewRole(e.target.value)}
+                className="stadium-input mt-1 w-full rounded-lg px-3 py-2 text-xs"
+              >
+                <option value="Batter">Batter</option>
+                <option value="Bowler">Bowler</option>
+                <option value="All-Rounder">All-Rounder</option>
+              </select>
+            </div>
+            <div className="md:col-span-2">
+              <label htmlFor="fit-add-nat" className="block text-[11px] font-medium text-[var(--text-secondary)]">
+                Nationality
+              </label>
+              <input
+                id="fit-add-nat"
+                type="text"
+                value={newNationality}
+                onChange={(e) => setNewNationality(e.target.value)}
+                className="stadium-input mt-1 w-full rounded-lg px-3 py-2 text-xs"
+              />
+            </div>
+            <div className="md:col-span-2">
+              <label htmlFor="fit-add-team" className="block text-[11px] font-medium text-[var(--text-secondary)]">
+                Franchise / Pool
+              </label>
+              <select
+                id="fit-add-team"
+                value={newTeam}
+                onChange={(e) => setNewTeam(e.target.value)}
+                className="stadium-input mt-1 w-full rounded-lg px-3 py-2 text-xs"
+              >
+                <option value="FREE_AGENT">FREE_AGENT (Auction Pool)</option>
+                {Object.keys(FRANCHISE_META).map((c) => (
+                  <option key={c} value={c}>{c}</option>
+                ))}
+              </select>
+            </div>
+            <div className="flex items-end md:col-span-2">
+              <button
+                type="button"
+                onClick={handleAddMissingPlayer}
+                disabled={addingPlayer}
+                className="stadium-btn-primary w-full rounded-lg px-3 py-2 text-xs font-semibold disabled:opacity-50"
+              >
+                {addingPlayer ? 'Adding...' : 'Add Player'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </form>
   );
 }

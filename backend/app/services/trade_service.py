@@ -416,70 +416,74 @@ class TradeService:
                 self.db.add(existing)
                 self.db.flush()
 
-                self.db.add(
-                    PlayerRoleModel(
-                        player_id=pid,
-                        primary_role=clean_role,
-                        subcategory=clean_role,
-                        secondary_roles_json=f'["{clean_role}"]',
-                        role_source=source,
-                        updated_at=now_iso,
+                if not self.db.query(PlayerRoleModel).filter(PlayerRoleModel.player_id == pid).first():
+                    self.db.add(
+                        PlayerRoleModel(
+                            player_id=pid,
+                            primary_role=clean_role,
+                            subcategory=clean_role,
+                            secondary_roles_json=f'["{clean_role}"]',
+                            role_source=source,
+                            updated_at=now_iso,
+                        )
                     )
-                )
-                self.db.add(
-                    PlayerStatusModel(
-                        player_id=pid,
-                        nationality=clean_nat,
-                        nationality_group="Overseas" if is_overseas else "Indian",
-                        is_overseas=is_overseas,
-                        capped_status="Uncapped",
-                        international_verified=1 if is_overseas else 0,
-                        is_available=1,
-                        status_source=source,
-                        updated_at=now_iso,
+                if not self.db.query(PlayerStatusModel).filter(PlayerStatusModel.player_id == pid).first():
+                    self.db.add(
+                        PlayerStatusModel(
+                            player_id=pid,
+                            nationality=clean_nat,
+                            nationality_group="Overseas" if is_overseas else "Indian",
+                            is_overseas=is_overseas,
+                            capped_status="Uncapped",
+                            international_verified=1 if is_overseas else 0,
+                            is_available=1,
+                            status_source=source,
+                            updated_at=now_iso,
+                        )
                     )
-                )
-                self.db.add(
-                    PlayerStatisticsModel(
-                        player_id=pid,
-                        matches=0,
-                        runs=0,
-                        wickets=0,
-                        batting_average=0.0,
-                        strike_rate=0.0,
-                        bowling_average=0.0,
-                        economy=0.0,
-                        recent_matches=0,
-                        recent_runs=0,
-                        recent_wickets=0,
-                        recent_strike_rate=0.0,
-                        recent_economy=0.0,
-                        last3_seasons_score=35.0,
-                        recent_performance_score=35.0,
-                        consistency_score=35.0,
-                        impact_score=35.0,
-                        fitness_score=100.0,
-                        source_attribution=source,
-                        data_freshness=now_iso,
-                        updated_at=now_iso,
+                if not self.db.query(PlayerStatisticsModel).filter(PlayerStatisticsModel.player_id == pid).first():
+                    self.db.add(
+                        PlayerStatisticsModel(
+                            player_id=pid,
+                            matches=0,
+                            runs=0,
+                            wickets=0,
+                            batting_average=0.0,
+                            strike_rate=0.0,
+                            bowling_average=0.0,
+                            economy=0.0,
+                            recent_matches=0,
+                            recent_runs=0,
+                            recent_wickets=0,
+                            recent_strike_rate=0.0,
+                            recent_economy=0.0,
+                            last3_seasons_score=35.0,
+                            recent_performance_score=35.0,
+                            consistency_score=35.0,
+                            impact_score=35.0,
+                            fitness_score=100.0,
+                            source_attribution=source,
+                            data_freshness=now_iso,
+                            updated_at=now_iso,
+                        )
                     )
-                )
-                max_rank_row = self.db.query(AiPlayerRankingModel).count()
-                self.db.add(
-                    AiPlayerRankingModel(
-                        player_id=pid,
-                        primary_role=clean_role,
-                        overall_score=35.0,
-                        role_score=35.0,
-                        ranking_position=max_rank_row + 1,
-                        role_rank=max_rank_row + 1,
-                        breakdown_json='{"player_impact": 35.0, "recent_performance": 35.0, "consistency": 35.0, "fitness_availability": 100.0}',
-                        ranking_explanation=f"Registered via {source} ({clean_role}, {clean_nat}).",
-                        data_freshness=now_iso,
-                        model_version="registry-v1",
-                        computed_at=now_iso,
+                if not self.db.query(AiPlayerRankingModel).filter(AiPlayerRankingModel.player_id == pid).first():
+                    max_rank_row = self.db.query(AiPlayerRankingModel).count()
+                    self.db.add(
+                        AiPlayerRankingModel(
+                            player_id=pid,
+                            primary_role=clean_role,
+                            overall_score=35.0,
+                            role_score=35.0,
+                            ranking_position=max_rank_row + 1,
+                            role_rank=max_rank_row + 1,
+                            breakdown_json='{"player_impact": 35.0, "recent_performance": 35.0, "consistency": 35.0, "fitness_availability": 100.0}',
+                            ranking_explanation=f"Registered via {source} ({clean_role}, {clean_nat}).",
+                            data_freshness=now_iso,
+                            model_version="registry-v1",
+                            computed_at=now_iso,
+                        )
                     )
-                )
 
             prior_team = prev or ("" if created else existing.current_team) or "UNASSIGNED"
 
