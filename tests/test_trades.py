@@ -1,3 +1,4 @@
+import secrets
 import sys
 from pathlib import Path
 
@@ -8,11 +9,27 @@ for p in (str(ROOT_DIR), str(BACKEND_DIR)):
         sys.path.insert(0, p)
 
 from fastapi.testclient import TestClient
+from app.core.config import settings
 from app.main import app
 
 
-def test_khaleel_ahmed_lookup_and_atomic_trade_lifecycle():
+def _admin_headers(client: TestClient, monkeypatch) -> dict:
+    monkeypatch.setattr(settings, "ADMIN_USERNAME", "test_admin_operator")
+    monkeypatch.setattr(settings, "ADMIN_PASSWORD", "AdminTestPass!99")
+    resp = client.post(
+        "/api/v1/auth/login",
+        json={"username": "test_admin_operator", "password": "AdminTestPass!99"},
+    )
+    assert resp.status_code == 200
+    data = resp.json()
+    assert data["user"]["role"] == "admin"
+    return {"Authorization": f"Bearer {data['access_token']}"}
+
+
+def test_khaleel_ahmed_lookup_and_atomic_trade_lifecycle(monkeypatch):
     with TestClient(app) as client:
+        admin_hdrs = _admin_headers(client, monkeypatch)
+
         # 1. Verify full-name search resolves Cricsheet scorecard identity KK Ahmed
         search_resp = client.get("/api/v1/players?search=Khaleel%20Ahmed")
         assert search_resp.status_code == 200
@@ -27,9 +44,10 @@ def test_khaleel_ahmed_lookup_and_atomic_trade_lifecycle():
 
         dest_team = "MI" if orig_team != "MI" else "RCB"
 
-        # 2. Record & confirm atomic trade
+        # 2. Record & confirm atomic trade as admin
         tx_resp = client.post(
             "/api/v1/trades",
+            headers=admin_hdrs,
             json={
                 "player_id": "kk-ahmed",
                 "new_team": dest_team,
@@ -63,6 +81,7 @@ def test_khaleel_ahmed_lookup_and_atomic_trade_lifecycle():
         # 5. Revert test transaction cleanly so local database stays untouched
         revert_resp = client.patch(
             f"/api/v1/trades/{tx['id']}/correct",
+            headers=admin_hdrs,
             json={
                 "transaction_status": "reverted",
                 "source": "Automated Test Cleanup",
@@ -73,11 +92,14 @@ def test_khaleel_ahmed_lookup_and_atomic_trade_lifecycle():
         assert restored["current_team"] == orig_team
 
 
-def test_register_missing_player_and_team_intelligence_summary():
+def test_register_missing_player_and_team_intelligence_summary(monkeypatch):
     with TestClient(app) as client:
+        admin_hdrs = _admin_headers(client, monkeypatch)
+
         # Register a brand-new player directly into Team Intelligence as a Trade into CSK
         reg_resp = client.post(
             "/api/v1/trades/players",
+            headers=admin_hdrs,
             json={
                 "name": "Test Overseas Recruit",
                 "role": "All-Rounder",
@@ -93,7 +115,6 @@ def test_register_missing_player_and_team_intelligence_summary():
         reg_data = reg_resp.json()
         assert reg_data["created"] is True
         pid = reg_data["player"]["player_id"]
-        tx_id = reg_data["transaction"]["id"]
 
         # Verify player is searchable, in CSK roster, and appears in trades_summary
         search_resp = client.get("/api/v1/players?search=Test%20Overseas%20Recruit")
@@ -116,25 +137,81 @@ def test_register_missing_player_and_team_intelligence_summary():
         assert pred_resp.status_code == 200
         assert pred_resp.json()["best_team"]
 
-        # Cleanup created test rows from local test DB
-        from app.database.connection import session_scope
-        from app.models.db_models import (
-            AiPlayerRankingModel,
-            PlayerModel,
-            PlayerRoleModel,
-            PlayerStatisticsModel,
-            PlayerStatusModel,
-            PlayerTransactionModel,
-            PredictionHistoryModel,
-            SquadSnapshotModel,
+        # Admin DELETE endpoint cleans up player & dependent rows cleanly
+        del_resp = client.delete(f"/api/v1/players/{pid}", headers=admin_hdrs)
+        assert del_resp.status_code == 200
+        assert client.get(f"/api/v1/players/{pid}").status_code == 404
+
+
+def test_only_admin_can_add_edit_and_delete_players(monkeypatch):
+    with TestClient(app) as client:
+        # 1. Anonymous user blocked (401)
+        assert client.post("/api/v1/players", json={"name": "Anon Recruit"}).status_code == 401
+        assert client.patch("/api/v1/players/v-kohli", json={"base_price_cr": 2.0}).status_code == 401
+        assert client.delete("/api/v1/players/v-kohli").status_code == 401
+        assert client.post("/api/v1/trades/players", json={"name": "Anon Recruit"}).status_code == 401
+        assert (
+            client.post("/api/v1/trades", json={"player_id": "kk-ahmed", "new_team": "MI"}).status_code
+            == 401
         )
 
-        with session_scope() as db:
-            db.query(PredictionHistoryModel).filter(PredictionHistoryModel.player_id == pid).delete()
-            db.query(AiPlayerRankingModel).filter(AiPlayerRankingModel.player_id == pid).delete()
-            db.query(PlayerStatisticsModel).filter(PlayerStatisticsModel.player_id == pid).delete()
-            db.query(PlayerStatusModel).filter(PlayerStatusModel.player_id == pid).delete()
-            db.query(PlayerRoleModel).filter(PlayerRoleModel.player_id == pid).delete()
-            db.query(SquadSnapshotModel).filter(SquadSnapshotModel.player_id == pid).delete()
-            db.query(PlayerTransactionModel).filter(PlayerTransactionModel.id == tx_id).delete()
-            db.query(PlayerModel).filter(PlayerModel.player_id == pid).delete()
+        # 2. Regular signed-in user blocked (403)
+        reg_user = f"scout_{secrets.token_hex(4)}"
+        u_resp = client.post("/api/v1/auth/register", json={"username": reg_user, "password": "UserPass!123"})
+        assert u_resp.status_code == 200
+        user_hdrs = {"Authorization": f"Bearer {u_resp.json()['access_token']}"}
+        assert client.post("/api/v1/players", headers=user_hdrs, json={"name": "User Recruit"}).status_code == 403
+        assert (
+            client.patch("/api/v1/players/v-kohli", headers=user_hdrs, json={"base_price_cr": 2.0}).status_code
+            == 403
+        )
+        assert client.delete("/api/v1/players/v-kohli", headers=user_hdrs).status_code == 403
+        assert (
+            client.post("/api/v1/trades/players", headers=user_hdrs, json={"name": "User Recruit"}).status_code
+            == 403
+        )
+        assert (
+            client.post(
+                "/api/v1/trades", headers=user_hdrs, json={"player_id": "kk-ahmed", "new_team": "MI"}
+            ).status_code
+            == 403
+        )
+
+        # 3. Admin succeeds on Add -> Edit -> Delete player
+        admin_hdrs = _admin_headers(client, monkeypatch)
+        pname = f"Admin Managed {secrets.token_hex(3)}"
+        add_resp = client.post(
+            "/api/v1/players",
+            headers=admin_hdrs,
+            json={
+                "name": pname,
+                "role": "Batter",
+                "nationality": "India",
+                "current_team": "RCB",
+                "base_price_cr": 1.0,
+            },
+        )
+        assert add_resp.status_code == 200
+        pid = add_resp.json()["player"]["player_id"]
+
+        edit_resp = client.patch(
+            f"/api/v1/players/{pid}",
+            headers=admin_hdrs,
+            json={
+                "role": "All-Rounder",
+                "nationality": "England",
+                "current_team": "CSK",
+                "base_price_cr": 2.5,
+            },
+        )
+        assert edit_resp.status_code == 200
+        updated = edit_resp.json()
+        assert updated["role"] == "All-Rounder"
+        assert updated["nationality"] == "England"
+        assert updated["is_overseas"] is True
+        assert updated["current_team"] == "CSK"
+        assert updated["base_price_cr"] == 2.5
+
+        del_resp = client.delete(f"/api/v1/players/{pid}", headers=admin_hdrs)
+        assert del_resp.status_code == 200
+        assert client.get(f"/api/v1/players/{pid}").status_code == 404

@@ -133,6 +133,25 @@ def is_user_admin(user: Optional[UserModel]) -> bool:
     return str(user.role or "").strip().lower() == "admin"
 
 
+def require_admin_user(
+    x_api_token: Optional[str] = Header(default=None),
+    x_admin_token: Optional[str] = Header(default=None),
+    current_user: Optional[UserModel] = Depends(get_optional_current_user),
+) -> Optional[UserModel]:
+    """Enforces administrator authorization via server-verified admin session or API token."""
+    if is_authorized_admin(x_api_token or x_admin_token) or is_user_admin(current_user):
+        return current_user
+    if current_user is None:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Administrator sign-in required to add, edit, or delete players.",
+        )
+    raise HTTPException(
+        status_code=status.HTTP_403_FORBIDDEN,
+        detail="Only administrators can add, edit, or delete players.",
+    )
+
+
 def make_stable_id(value: str) -> str:
     """Creates a deterministic URL-safe slug identifier from a normalized player name."""
     cleaned = "".join(ch.lower() if ch.isalnum() else "-" for ch in value.strip())

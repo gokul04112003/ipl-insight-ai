@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
-import { ArrowRightLeft, CheckCircle2, RefreshCw, ShieldCheck, UserPlus } from 'lucide-react';
+import { ArrowRightLeft, CheckCircle2, Lock, RefreshCw, ShieldCheck, UserPlus } from 'lucide-react';
 import Badge from '../common/Badge';
 import TeamCrest from '../common/TeamCrest';
 import ErrorBanner from '../common/ErrorBanner';
+import { useAuth } from '../../context/AuthContext';
 import { useAsyncData } from '../../hooks/useAsyncData';
 import { playerService } from '../../services/playerService';
 import { tradeService } from '../../services/tradeService';
@@ -10,6 +11,7 @@ import { FRANCHISE_META } from '../../theme/auroraTheme';
 import { formatTimestamp } from '../../utils/formatters';
 
 export default function TradesPanel({ teamFilter = 'ALL', onTradeApplied }) {
+  const { isAdmin, openAuthModal } = useAuth();
   const [statusFilter, setStatusFilter] = useState('ALL');
   const [txTypeFilter, setTxTypeFilter] = useState('ALL');
   const [selectedTeam, setSelectedTeam] = useState(teamFilter);
@@ -164,15 +166,17 @@ export default function TradesPanel({ teamFilter = 'ALL', onTradeApplied }) {
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={handleSync}
-            disabled={syncing}
-            className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-cyan)] bg-[var(--surface-solid)] px-3.5 py-2 text-xs font-semibold text-[var(--brand-cyan-text)] transition hover:bg-[var(--surface-inset)] disabled:opacity-50"
-          >
-            <RefreshCw className={`h-3.5 w-3.5 ${syncing ? 'animate-spin' : ''}`} aria-hidden="true" />
-            {syncing ? 'Checking Transfers...' : 'Verify Season Transfers'}
-          </button>
+          {isAdmin && (
+            <button
+              type="button"
+              onClick={handleSync}
+              disabled={syncing}
+              className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-cyan)] bg-[var(--surface-solid)] px-3.5 py-2 text-xs font-semibold text-[var(--brand-cyan-text)] transition hover:bg-[var(--surface-inset)] disabled:opacity-50"
+            >
+              <RefreshCw className={`h-3.5 w-3.5 ${syncing ? 'animate-spin' : ''}`} aria-hidden="true" />
+              {syncing ? 'Checking Transfers...' : 'Verify Season Transfers'}
+            </button>
+          )}
         </div>
 
         <div className="mt-4">
@@ -189,7 +193,25 @@ export default function TradesPanel({ teamFilter = 'ALL', onTradeApplied }) {
           </div>
         )}
 
-        <form onSubmit={handleApplyTrade} className="stadium-inset mt-5 rounded-xl p-4">
+        {!isAdmin && (
+          <div className="stadium-inset mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border-hairline)] px-4 py-3 text-xs text-[var(--text-secondary)]">
+            <span className="inline-flex items-center gap-2">
+              <Lock className="h-4 w-4 text-[var(--brand-gold-text)]" aria-hidden="true" />
+              Only administrators can add, edit, trade, release, or delete players. Viewing verified ledger in read-only mode.
+            </span>
+            <button
+              type="button"
+              onClick={openAuthModal}
+              className="rounded-lg border border-[var(--border-cyan)] bg-[var(--surface-solid)] px-3 py-1.5 font-semibold text-[var(--brand-cyan-text)] hover:bg-[var(--surface-inset)]"
+            >
+              Sign In as Admin
+            </button>
+          </div>
+        )}
+
+        {isAdmin && (
+          <>
+            <form onSubmit={handleApplyTrade} className="stadium-inset mt-5 rounded-xl p-4">
           <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--brand-primary)]">
             <ShieldCheck className="h-4 w-4 text-[var(--brand-success)]" aria-hidden="true" />
             Record Verified Trade / Admin Squad Correction
@@ -411,6 +433,8 @@ export default function TradesPanel({ teamFilter = 'ALL', onTradeApplied }) {
             </div>
           </form>
         )}
+          </>
+        )}
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
           <h3 className="font-display text-sm font-bold text-[var(--text-primary)]">
@@ -499,7 +523,7 @@ export default function TradesPanel({ teamFilter = 'ALL', onTradeApplied }) {
                     </td>
                     <td className="max-w-[220px] truncate px-3 py-2.5 text-[var(--text-muted)]">{tx.source}</td>
                     <td className="px-3 py-2.5">
-                      {tx.transaction_status === 'confirmed' && !tx.source.startsWith('Cricsheet Season Transition') ? (
+                      {isAdmin && tx.transaction_status === 'confirmed' && !tx.source.startsWith('Cricsheet Season Transition') ? (
                         <button
                           type="button"
                           onClick={() => handleRevert(tx.id)}

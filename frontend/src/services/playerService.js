@@ -19,4 +19,12 @@ export const playerService = {
     httpClient.get(
       `/players/compare?player_a=${encodeURIComponent(playerAId)}&player_b=${encodeURIComponent(playerBId)}`
     ),
+
+  createPlayer: (payload) => httpClient.post('/players', payload),
+
+  updatePlayer: (playerId, payload) =>
+    httpClient.patch(`/players/${encodeURIComponent(playerId)}`, payload),
+
+  deletePlayer: (playerId) =>
+    httpClient.delete(`/players/${encodeURIComponent(playerId)}`),
 };

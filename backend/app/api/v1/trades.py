@@ -3,9 +3,11 @@ from fastapi import APIRouter, Depends, Query
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
+from app.core.security import require_admin_user
 from app.data_ingestion.fetch_cricket_data import fetch_external_cricket_squads
 from app.database.connection import get_db
 from app.database.repositories import IPLRepository
+from app.models.db_models import UserModel
 from app.services.trade_service import TradeService
 
 router = APIRouter(prefix="/trades", tags=["Trades & Transfers"])
@@ -64,7 +66,11 @@ def list_trades(
 
 
 @router.post("")
-def create_trade(payload: CreateTradeRequest, db: Session = Depends(get_db)):
+def create_trade(
+    payload: CreateTradeRequest,
+    _admin: Optional[UserModel] = Depends(require_admin_user),
+    db: Session = Depends(get_db),
+):
     return TradeService(db).create_or_apply_trade(
         player_id=payload.player_id,
         new_team=payload.new_team,
@@ -78,7 +84,12 @@ def create_trade(payload: CreateTradeRequest, db: Session = Depends(get_db)):
 
 
 @router.patch("/{tx_id}/correct")
-def correct_trade(tx_id: int, payload: CorrectTradeRequest, db: Session = Depends(get_db)):
+def correct_trade(
+    tx_id: int,
+    payload: CorrectTradeRequest,
+    _admin: Optional[UserModel] = Depends(require_admin_user),
+    db: Session = Depends(get_db),
+):
     return TradeService(db).confirm_or_correct_trade(
         tx_id=tx_id,
         new_team=payload.new_team,
@@ -92,6 +103,7 @@ def correct_trade(tx_id: int, payload: CorrectTradeRequest, db: Session = Depend
 @router.post("/players")
 def register_missing_player(
     payload: RegisterMissingPlayerRequest,
+    _admin: Optional[UserModel] = Depends(require_admin_user),
     db: Session = Depends(get_db),
 ):
     return TradeService(db).register_player(
@@ -108,7 +120,10 @@ def register_missing_player(
 
 
 @router.post("/sync-current-ipl")
-def sync_current_ipl_window(db: Session = Depends(get_db)):
+def sync_current_ipl_window(
+    _admin: Optional[UserModel] = Depends(require_admin_user),
+    db: Session = Depends(get_db),
+):
     from app.data_ingestion.ipl_2027_updates import apply_ipl_2027_updates
 
     res = apply_ipl_2027_updates(db)
@@ -126,7 +141,10 @@ def sync_current_ipl_window(db: Session = Depends(get_db)):
 
 
 @router.post("/sync")
-async def sync_trades(db: Session = Depends(get_db)):
+async def sync_trades(
+    _admin: Optional[UserModel] = Depends(require_admin_user),
+    db: Session = Depends(get_db),
+):
     external = await fetch_external_cricket_squads()
     res = TradeService(db).sync_verified_season_transfers()
     IPLRepository(db).record_sync_log(

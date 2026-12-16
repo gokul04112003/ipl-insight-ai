@@ -1,4 +1,4 @@
-import { API_BASE, httpClient } from './httpClient';
+import { httpClient } from './httpClient';
 
 export const tradeService = {
   listTrades: (params = {}) => {
@@ -13,16 +13,7 @@ export const tradeService = {
   },
   createTrade: (payload) => httpClient.post('/trades', payload),
   registerMissingPlayer: (payload) => httpClient.post('/trades/players', payload),
-  correctTrade: (txId, payload) =>
-    fetch(`${API_BASE}/trades/${txId}/correct`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    }).then(async (res) => {
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.detail || 'Correction failed');
-      return data;
-    }),
+  correctTrade: (txId, payload) => httpClient.patch(`/trades/${txId}/correct`, payload),
   syncTrades: () => httpClient.post('/trades/sync', {}),
   syncCurrentIpl: () => httpClient.post('/trades/sync-current-ipl', {}),
 };

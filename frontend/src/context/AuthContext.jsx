@@ -52,10 +52,13 @@ export function AuthProvider({ children }) {
     setUser(null);
   }, []);
 
+  const isAdmin = String(user?.role || '').trim().toLowerCase() === 'admin';
+
   return (
     <AuthContext.Provider
       value={{
         user,
+        isAdmin,
         authLoading,
         authModalOpen,
         openAuthModal: () => setAuthModalOpen(true),

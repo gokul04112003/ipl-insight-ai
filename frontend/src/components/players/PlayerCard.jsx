@@ -1,4 +1,4 @@
-import { ArrowUpRight, Crosshair } from 'lucide-react';
+import { ArrowUpRight, Crosshair, Pencil, Trash2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Badge from '../common/Badge';
 import StatChip from '../common/StatChip';
@@ -12,7 +12,7 @@ const ROLE_TONE = {
   Wicketkeeper: 'gold',
 };
 
-export default function PlayerCard({ player }) {
+export default function PlayerCard({ player, isAdmin = false, onEdit, onDelete }) {
   const isBowlerHeavy = player.role === 'Bowler';
   const displayName = player.full_name || player.name;
 
@@ -70,13 +70,37 @@ export default function PlayerCard({ player }) {
           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
         </Link>
 
-        <Link
-          to={`/prediction?player=${encodeURIComponent(player.player_id)}`}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-accent)] bg-[var(--surface-inset)] px-2.5 py-1.5 text-xs font-semibold text-[var(--text-primary)] transition hover:border-[var(--brand-primary)] no-underline"
-        >
-          <Crosshair className="h-3.5 w-3.5 text-[var(--brand-cyan-text)]" aria-hidden="true" />
-          Fit Check
-        </Link>
+        <div className="flex items-center gap-1.5">
+          {isAdmin && onEdit && (
+            <button
+              type="button"
+              onClick={() => onEdit(player)}
+              aria-label={`Edit ${displayName}`}
+              className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-solid)] px-2 py-1.5 text-xs font-semibold text-[var(--text-secondary)] hover:border-[var(--border-cyan)] hover:text-[var(--brand-cyan-text)]"
+            >
+              <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
+              Edit
+            </button>
+          )}
+          {isAdmin && onDelete && (
+            <button
+              type="button"
+              onClick={() => onDelete(player)}
+              aria-label={`Delete ${displayName}`}
+              className="inline-flex items-center gap-1 rounded-lg border border-[var(--brand-danger)]/40 bg-[var(--surface-solid)] px-2 py-1.5 text-xs font-semibold text-[var(--brand-danger)] hover:bg-[var(--brand-danger)]/10"
+            >
+              <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+              Delete
+            </button>
+          )}
+          <Link
+            to={`/prediction?player=${encodeURIComponent(player.player_id)}`}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-accent)] bg-[var(--surface-inset)] px-2.5 py-1.5 text-xs font-semibold text-[var(--text-primary)] transition hover:border-[var(--brand-primary)] no-underline"
+          >
+            <Crosshair className="h-3.5 w-3.5 text-[var(--brand-cyan-text)]" aria-hidden="true" />
+            Fit Check
+          </Link>
+        </div>
       </div>
     </article>
   );

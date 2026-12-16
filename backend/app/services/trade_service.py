@@ -10,12 +10,17 @@ from app.core.security import make_stable_id
 from app.data_ingestion.fetch_ipl_data import ACTIVE_FRANCHISES
 from app.models.db_models import (
     AiPlayerRankingModel,
+    AuctionBidModel,
+    AuctionQueueModel,
+    AuctionResultModel,
+    AuctionSetPlayerModel,
     PlayerModel,
     PlayerRoleModel,
     PlayerSeasonModel,
     PlayerStatusModel,
     PlayerStatisticsModel,
     PlayerTransactionModel,
+    PredictionHistoryModel,
     SquadSnapshotModel,
 )
 from app.utils.logger import get_logger
@@ -523,9 +528,154 @@ class TradeService:
                     "nationality": existing.nationality,
                     "is_overseas": bool(existing.is_overseas),
                     "current_team": existing.current_team,
+                    "base_price_cr": float(existing.base_price_cr or 0.5),
+                    "auction_available": bool(existing.auction_available),
                 },
                 "transaction": tx_payload,
             }
+
+    def update_player(
+        self,
+        player_id: str,
+        name: Optional[str] = None,
+        full_name: Optional[str] = None,
+        role: Optional[str] = None,
+        nationality: Optional[str] = None,
+        age: Optional[int] = None,
+        base_price_cr: Optional[float] = None,
+        auction_available: Optional[int] = None,
+        current_team: Optional[str] = None,
+        source: str = "Admin Player Update",
+    ) -> Dict[str, Any]:
+        """Updates mutable profile & squad fields for an existing player cleanly."""
+        with _TRADE_LOCK:
+            player = (
+                self.db.query(PlayerModel)
+                .filter(PlayerModel.player_id == player_id)
+                .with_for_update()
+                .first()
+            )
+            if not player:
+                raise HTTPException(
+                    status_code=status.HTTP_404_NOT_FOUND,
+                    detail=f"Player '{player_id}' not found.",
+                )
+
+            if name is not None:
+                clean_short = " ".join(name.split()).strip()
+                if len(clean_short) < 2:
+                    raise HTTPException(status_code=400, detail="Player name must be at least 2 characters.")
+                player.name = clean_short
+            if full_name is not None:
+                clean_full = " ".join(full_name.split()).strip()
+                if len(clean_full) < 2:
+                    raise HTTPException(status_code=400, detail="Full name must be at least 2 characters.")
+                player.full_name = clean_full
+                if name is None and player.name == player_id:
+                    player.name = clean_full
+
+            player.normalized_name = f"{player.name} {player.full_name or ''}".strip().lower()
+
+            if role is not None:
+                valid_roles = {"Batter", "Bowler", "All-Rounder"}
+                clean_role = role.strip()
+                if clean_role not in valid_roles:
+                    raise HTTPException(
+                        status_code=400,
+                        detail=f"Invalid role '{role}'. Must be one of {sorted(valid_roles)}.",
+                    )
+                player.role = clean_role
+                role_row = self.db.query(PlayerRoleModel).filter(PlayerRoleModel.player_id == player_id).first()
+                if role_row:
+                    role_row.primary_role = clean_role
+                    role_row.subcategory = clean_role
+                    role_row.role_source = source
+                rank_row = self.db.query(AiPlayerRankingModel).filter(AiPlayerRankingModel.player_id == player_id).first()
+                if rank_row:
+                    rank_row.primary_role = clean_role
+
+            if nationality is not None:
+                clean_nat = nationality.strip() or "India"
+                is_os = 0 if clean_nat.lower() in {"india", "indian"} else 1
+                player.nationality = clean_nat
+                player.is_overseas = is_os
+                status_row = self.db.query(PlayerStatusModel).filter(PlayerStatusModel.player_id == player_id).first()
+                if status_row:
+                    status_row.nationality = clean_nat
+                    status_row.nationality_group = "Overseas" if is_os else "Indian"
+                    status_row.is_overseas = is_os
+                    status_row.status_source = source
+
+            if age is not None:
+                player.age = int(age)
+            if base_price_cr is not None:
+                player.base_price_cr = float(base_price_cr)
+            if auction_available is not None:
+                player.auction_available = int(auction_available)
+
+            if current_team is not None:
+                dest = current_team.upper().strip() or "FREE_AGENT"
+                if dest not in VALID_DESTINATIONS:
+                    raise HTTPException(
+                        status_code=400,
+                        detail=f"Invalid franchise '{current_team}'. Must be one of {sorted(VALID_DESTINATIONS)}.",
+                    )
+                self._apply_transfer_atomic(
+                    player=player,
+                    new_team=dest,
+                    transaction_type="Admin Correction",
+                    source=source,
+                    auction_available=auction_available,
+                )
+            else:
+                snap = self.db.query(SquadSnapshotModel).filter(SquadSnapshotModel.player_id == player_id).first()
+                if snap and role is not None:
+                    snap.role = player.role
+                player.updated_at = datetime.now(timezone.utc).isoformat()
+
+            self.db.commit()
+            self.db.refresh(player)
+            return {
+                "player_id": player.player_id,
+                "name": player.name,
+                "full_name": player.full_name or player.name,
+                "role": player.role,
+                "nationality": player.nationality,
+                "is_overseas": bool(player.is_overseas),
+                "age": player.age,
+                "base_price_cr": float(player.base_price_cr or 0.5),
+                "auction_available": bool(player.auction_available),
+                "current_team": player.current_team,
+            }
+
+    def delete_player(self, player_id: str) -> Dict[str, Any]:
+        """Deletes a player and dependent records cleanly across SQLite and PostgreSQL."""
+        with _TRADE_LOCK:
+            player = self.db.query(PlayerModel).filter(PlayerModel.player_id == player_id).first()
+            if not player:
+                raise HTTPException(
+                    status_code=status.HTTP_404_NOT_FOUND,
+                    detail=f"Player '{player_id}' not found.",
+                )
+            deleted_name = player.full_name or player.name
+            for model in (
+                AuctionBidModel,
+                AuctionResultModel,
+                AuctionQueueModel,
+                AuctionSetPlayerModel,
+                PredictionHistoryModel,
+                AiPlayerRankingModel,
+                PlayerStatisticsModel,
+                PlayerStatusModel,
+                PlayerRoleModel,
+                PlayerSeasonModel,
+                SquadSnapshotModel,
+                PlayerTransactionModel,
+            ):
+                self.db.query(model).filter(model.player_id == player_id).delete(synchronize_session=False)
+            self.db.delete(player)
+            self.db.commit()
+            return {"status": "deleted", "player_id": player_id, "name": deleted_name}
 
     def list_transactions(
         self,
